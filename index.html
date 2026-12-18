@@ -80,6 +80,7 @@ const P = {
   alarm:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M4 5l3-2M20 5l-3-2"/>',
   sunrise:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5 9l2 2M19 9l-2 2"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  board:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   lift:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',
   door:'<path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M4 21h16M14 12h.01"/>',
@@ -101,6 +102,8 @@ const FACE = {
   charlie:'<circle cx="32" cy="40" r="20" fill="#F2C9A0"/><path d="M12 32a20 17 0 0 1 40 0z" fill="#1F2A5C"/><rect x="9" y="30" width="46" height="6" rx="3" fill="#1F2A5C"/><path d="M32 11l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1L32 22.4l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" fill="#F5A623"/><circle cx="25" cy="43" r="2.6" fill="#1F2A5C"/><circle cx="39" cy="43" r="2.6" fill="#1F2A5C"/><path d="M25 50q7 6 14 0" stroke="#1F2A5C" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
 };
 const BEAR = '<circle cx="14" cy="16" r="9" fill="#8B5A2B"/><circle cx="50" cy="16" r="9" fill="#8B5A2B"/><circle cx="32" cy="36" r="24" fill="#B77A3E"/><ellipse cx="32" cy="44" rx="11" ry="8" fill="#F0D2A8"/><circle cx="24" cy="32" r="3" fill="#1F2A5C"/><circle cx="40" cy="32" r="3" fill="#1F2A5C"/><ellipse cx="32" cy="41" rx="4" ry="3" fill="#1F2A5C"/><path d="M26 48q6 5 12 0" stroke="#1F2A5C" stroke-width="2" fill="none" stroke-linecap="round"/>';
+FACE.alexandra = '<path d="M10 46c-3-26 6-38 22-38s25 12 22 38c-1 7-3 11-6 13V36H16v23c-3-2-5-6-6-13z" fill="#E3B84A"/><circle cx="32" cy="38" r="19" fill="#F6D2B0"/><path d="M13 35c8 0 15-6 19-14 4 8 11 14 19 14 0-14-8-24-19-24S13 21 13 35z" fill="#E3B84A"/><path d="M47 14l-9-5v11zM47 14l9-5v11z" fill="#F58FB3"/><circle cx="47" cy="14" r="2.6" fill="#C8381F"/><circle cx="25" cy="39" r="2.6" fill="#1F2A5C"/><circle cx="39" cy="39" r="2.6" fill="#1F2A5C"/><circle cx="21" cy="46" r="3" fill="#F4A6A6" opacity=".7"/><circle cx="43" cy="46" r="3" fill="#F4A6A6" opacity=".7"/><path d="M26 48q6 5 12 0" stroke="#C8381F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+FACE.natasha = '<circle cx="13" cy="15" r="9" fill="#2B1A12"/><circle cx="51" cy="15" r="9" fill="#2B1A12"/><circle cx="32" cy="39" r="20" fill="#C98E5E"/><path d="M12 34c1-14 9-21 20-21s19 7 20 21c-7-4-13-10-20-10s-13 6-20 10z" fill="#2B1A12"/><rect x="7" y="21" width="12" height="4" rx="2" fill="#FFD23F"/><rect x="45" y="21" width="12" height="4" rx="2" fill="#FFD23F"/><circle cx="25" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="39" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="21" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><circle cx="43" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><path d="M23 48q9 9 18 0z" fill="#fff" stroke="#1F2A5C" stroke-width="2" stroke-linejoin="round"/>';
 const face = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${FACE[k]}</svg>`;
 const bear = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${BEAR}</svg>`;
 
@@ -160,7 +163,12 @@ const SND = {
 const snd = (n, ...a) => { try { SND[n](...a); } catch (e) {} };
 
 /* ---------- data ---------- */
-const NAMES = { daddy: 'Daddy', mommy: 'Mommy', ollie: 'Ollie' };
+const NAMES = { daddy: 'Daddy', mommy: 'Mommy', ollie: 'Ollie', alexandra: 'Alexandra', natasha: 'Natasha' };
+const FAMILY = ['daddy', 'mommy', 'ollie'], FRIENDS = ['alexandra', 'natasha'];
+const WANTS_REQ = { alexandra: true, natasha: true };
+const WHO = [null, 'Kitchen', 'Housekeeping', 'Taxi'];
+const DENOMS = [1, 5, 10, 20, 50];
+const MBG = { 1: '#FFE9A8', 5: '#CDEFD9', 10: '#CFDCFA', 20: '#E3D6FA', 50: '#FADCC4' };
 const MEALS = [['breakfast', 'Breakfast', 'sunrise'], ['lunch', 'Lunch', 'sun'], ['dinner', 'Dinner', 'moon']];
 const MENU = {
   breakfast: [['pancakes', 'Pancakes', 5], ['eggs', 'Eggs', 4], ['toast', 'Toast', 2], ['cereal', 'Cereal', 3], ['juice', 'Juice', 2], ['fruit', 'Fruit', 4]],
@@ -194,7 +202,7 @@ const PAY = [['cash', 'Cash', 'cash'], ['card', 'Card', 'card'], ['phone', 'Phon
 const lsGet = () => { try { return localStorage.getItem('lsh-muted') === '1'; } catch (e) { return false; } };
 const lsSet = (v) => { try { localStorage.setItem('lsh-muted', v ? '1' : '0'); } catch (e) {} };
 const S = {
-  muted: lsGet(), guest: null, checkedIn: false, room: null, roomType: null, occ: [], pending: null,
+  muted: lsGet(), guest: null, checkedIn: false, room: null, roomType: null, occ: [], pending: null, nights: 1, req: null, reqLeft: 0, reqWait: false, reqDone: 0, change: null, counting: true,
   ordered: false, bill: 0, stars: 0, note: 'Welcome to Little Star Hotel, Charlie!',
   view: 'home', meal: 'breakfast', qty: {}, stack: [],
   phone: 'call', calling: null, phase: 0, msgs: [],
@@ -204,11 +212,46 @@ const S = {
 };
 const timers = {};
 const gname = () => (S.guest ? NAMES[S.guest] : 'Guest');
-const isTaken = (floor, i) => TAKEN[floor].includes(i) || S.occ.includes(floor * 100 + i + 1);
+const isTaken = (floor, i) => TAKEN[floor].includes(i) || S.occ.some((o) => o.num === floor * 100 + i + 1);
 const count = () => Object.values(S.qty).reduce((a, b) => a + b, 0);
 const total = () => Object.entries(S.qty).reduce((a, [k, n]) => a + PRICE[k] * n, 0);
 function stopCall() { clearTimeout(timers.call); clearTimeout(timers.ring2); }
 function set(p) { Object.assign(S, p); render(); }
+
+/* ---------- guest requests ---------- */
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+function genReq(avoid) {
+  const k = pickOne(['food', 'wake', 'call'].filter((x) => x !== avoid));
+  if (k === 'food') {
+    const menu = pickOne(Object.values(MENU)), a = pickOne(menu), items = { [a[0]]: Math.random() < .3 ? 2 : 1 };
+    if (Math.random() < .6) items[pickOne(menu.filter((m) => m[0] !== a[0]))[0]] = 1;
+    return { type: 'food', items };
+  }
+  if (k === 'wake') return { type: 'wake', h: pickOne([6, 7, 8]) };
+  return { type: 'call', who: pickOne(['Taxi', 'Housekeeping']) };
+}
+const reqActive = () => !!(S.req || S.reqWait);
+const nightsText = (n) => `${n} ${n === 1 ? 'night' : 'nights'}`;
+function reqBubble(q, big) {
+  if (!q) return '';
+  const z = big ? 1 : .62;
+  let inner = '';
+  if (q.type === 'nights') inner = `<span style="display:flex;gap:4px">${Array.from({ length: q.n }, () => ic('moon', 52 * z)).join('')}</span><span>${nightsText(q.n)}</span>`;
+  else if (q.type === 'food') inner = Object.entries(q.items).map(([id, n]) => `<span style="display:flex;align-items:center;gap:2px;flex:none">${food(id, 66 * z)}${n > 1 ? `<span>x${n}</span>` : ''}</span>`).join('');
+  else if (q.type === 'wake') inner = `${ic('alarm', 52 * z)}<span style="font-size:${big ? 60 : 34}px">${q.h}</span>`;
+  else inner = `${ic(q.who === 'Taxi' ? 'taxi' : 'bucket', 52 * z)}<span>${q.who === 'Taxi' ? 'Taxi' : 'Towels'}</span>`;
+  return `<div aria-label="Request" style="display:flex;align-items:center;justify-content:center;gap:${big ? 18 : 10}px;background:#fff;color:${NAVY};border-radius:${big ? 32 : 22}px;padding:${big ? '10px 26px' : '6px 12px'};font-size:${big ? 44 : 26}px;font-weight:700;border:4px solid ${NAVY}"><span style="display:flex;flex:none">${face(S.guest, big ? 76 : 40)}</span>${inner}</div>`;
+}
+function fulfill(msg, patch = {}) {
+  clearTimeout(timers.req); snd('checkin');
+  const done = S.reqDone + 1;
+  if (S.reqLeft > 0) {
+    const nx = genReq(S.req ? S.req.type : null);
+    set({ ...patch, req: null, reqWait: true, reqDone: done, reqLeft: S.reqLeft - 1, note: msg });
+    timers.req = setTimeout(() => { snd('receive'); set({ req: nx, reqWait: false, note: `${gname()} has a new request!` }); }, 1500);
+  } else set({ ...patch, req: null, reqWait: false, reqDone: done, note: msg + ' All done!' });
+}
+const tenderFor = (b) => [20, 50, 100, 200].find((t) => t >= b) || Math.ceil(b / 100) * 100;
 
 /* ---------- view helpers ---------- */
 const btn = (act, arg, cls, style, inner, extra = '') => `<button class="btn ${cls}" data-act="${act}" data-arg="${arg == null ? '' : arg}" style="${style}" ${extra}>${inner}</button>`;
@@ -229,11 +272,13 @@ ${card('mute', '', `height:56px;width:72px;border-radius:999px;background:#fff;c
 }
 
 function ready() {
+  const ra = reqActive(), rt = S.req && S.req.type, finished = S.ordered || S.reqDone > 0;
   return {
     guest: !S.guest, checkin: !!S.guest && !S.checkedIn,
-    food: S.checkedIn && !S.ordered,
-    money: S.checkedIn && S.ordered && S.bill > 0,
-    checkout: S.checkedIn && S.ordered && S.bill === 0
+    food: S.checkedIn && (S.req ? rt === 'food' : !ra && !S.ordered && !WANTS_REQ[S.guest]),
+    phone: S.checkedIn && !!S.req && (rt === 'wake' || rt === 'call'),
+    money: S.checkedIn && !ra && finished && S.bill > 0,
+    checkout: S.checkedIn && !ra && finished && S.bill === 0
   };
 }
 
@@ -249,17 +294,18 @@ function left() {
 <div style="font-size:20px;font-weight:600;color:#C9D2F5">BILL</div>
 <div style="font-size:44px;font-weight:700;line-height:1;margin-top:-8px">$${S.bill}</div>
 <div style="height:3px;background:#3A4780"></div>
+${S.req ? reqBubble(S.req, false) : ''}
 <div aria-live="polite" style="flex:1;font-size:26px;font-weight:600;line-height:1.25;color:#fff">${S.note}</div>
 </section>
 ${btn('checkin', '', r.checkin ? 'glow' : '', `height:100px;border-radius:30px;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;` + (r.checkin || S.view === 'rooms' ? 'background:#1E7B3A;color:#fff' : `background:#C9CEE3;color:${NAVY}`) + (S.view === 'rooms' ? `;outline:6px solid ${NAVY};outline-offset:3px` : ''), ic('key', 56) + 'Check in')}
-${btn('checkout', '', r.checkout ? 'glow' : '', `height:100px;border-radius:30px;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;` + (S.checkedIn ? 'background:#C8381F;color:#fff' : `background:#C9CEE3;color:${NAVY}`), ic('exit', 56) + 'Check out')}
+${btn('checkout', '', r.checkout ? 'glow' : '', `height:100px;border-radius:30px;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;` + (S.checkedIn && !reqActive() ? 'background:#C8381F;color:#fff' : `background:#C9CEE3;color:${NAVY}`), ic('exit', 56) + 'Check out')}
 </div>`;
 }
 
 function tools() {
   const r = ready();
   const t = (v, col, icon, label, glow) => btn('view', v, glow ? 'glow' : '', `flex:1;height:100px;border-radius:28px;background:${col};color:#fff;font-size:28px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px` + (S.view === v ? `;outline:6px solid ${NAVY};outline-offset:3px` : ''), ic(icon, 44) + label);
-  return `<div style="display:flex;gap:20px;height:100px;flex:none">${t('food', '#C2570C', 'fork', 'Food', r.food)}${t('phone', '#2455C7', 'phone', 'Phone', false)}${t('money', '#6B3FC4', 'wallet', 'Money', r.money)}</div>`;
+  return `<div style="display:flex;gap:14px;height:100px;flex:none">${t('food', '#C2570C', 'fork', 'Food', r.food)}${t('phone', '#2455C7', 'phone', 'Phone', r.phone)}${t('money', '#6B3FC4', 'wallet', 'Money', r.money)}${t('board', '#4A5170', 'board', 'Rooms', false)}</div>`;
 }
 
 /* ---------- panel views ---------- */
@@ -267,15 +313,16 @@ function homeView() {
   const r = ready();
   if (!S.guest) {
     const hat = `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48a22 22 0 0 1 44 0z" fill="#F5A623" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="48" width="52" height="9" rx="4.5" fill="${NAVY}"/><circle cx="32" cy="12" r="5" fill="${NAVY}"/><rect x="29.500" y="14" width="5" height="8" fill="${NAVY}"/></svg>`;
-    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
 <div style="display:flex;align-items:center;gap:14px">${hat}<h2 style="font-size:46px;font-weight:700">Who is here?</h2></div>
-<div style="display:flex;gap:20px">${['daddy', 'mommy', 'ollie'].map((k) => card('guest', k, `width:210px;height:250px;border-radius:36px;background:${CREAM};color:${NAVY};font-size:38px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px`, face(k, 140) + NAMES[k], r.guest ? '' : '').replace('class="card"', 'class="card glow"')).join('')}</div></div>`;
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center">${[FAMILY, FRIENDS].map((row) => `<div style="display:flex;gap:16px">${row.map((k) => card('guest', k, `width:190px;height:190px;border-radius:32px;background:${CREAM};color:${NAVY};font-size:32px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`, face(k, 110) + NAMES[k]).replace('class="card"', 'class="card glow"')).join('')}</div>`).join('')}</div></div>`;
   }
   const title = S.checkedIn ? `${NAMES[S.guest]} · Room ${S.room}` : `${NAMES[S.guest]} is here!`;
-  const text = !S.checkedIn ? 'Tap Check in.' : !S.ordered ? 'Tap Food to take an order.' : S.bill > 0 ? 'Tap Money so they can pay.' : 'Tap Check out.';
+  const fin = S.ordered || S.reqDone > 0;
+  const text = S.req ? (S.req.type === 'nights' ? 'Tap Check in. Count the nights!' : 'Look at the picture!') : S.reqWait ? 'Wait for the next request...' : !S.checkedIn ? 'Tap Check in.' : !fin ? 'Tap Food to take an order.' : S.bill > 0 ? 'Tap Money so they can pay.' : 'Tap Check out.';
   return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
-<div style="width:230px;height:230px;border-radius:50%;background:${CREAM};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center">${face(S.guest, 170)}</div>
-<h2 style="font-size:56px;font-weight:700;line-height:1.1">${title}</h2><p style="font-size:34px;font-weight:600">${text}</p></div>`;
+<div style="width:${S.req ? 170 : 230}px;height:${S.req ? 170 : 230}px;border-radius:50%;background:${CREAM};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center">${face(S.guest, S.req ? 124 : 170)}</div>
+<h2 style="font-size:${S.req ? 48 : 56}px;font-weight:700;line-height:1.1">${title}</h2>${S.req ? reqBubble(S.req, true) : ''}<p style="font-size:32px;font-weight:600">${text}</p></div>`;
 }
 
 function foodView() {
@@ -353,14 +400,29 @@ function moneyView() {
     const R = S.receipt;
     const line = (l, v, st = '') => `<div style="display:flex;justify-content:space-between;gap:12px;${st}"><span>${l}</span><span>${v}</span></div>`;
     const dash = '<div style="border-top:3px dashed #8A91B0;margin:4px 0"></div>';
-    const lines = (R.room ? line(`Room ${R.room.num} ${R.room.name}`, '$' + R.room.price) : '') + Object.entries(R.items).map(([id, n]) => line(`${n} x ${FOODNAME[id]}`, '$' + n * PRICE[id])).join('');
+    const lines = (R.room ? line(`Room ${R.room.num} ${R.room.name}`, '') + line(`&nbsp;&nbsp;${nightsText(R.room.nights)} x $${R.room.price}`, '$' + R.room.price * R.room.nights) : '') + Object.entries(R.items).map(([id, n]) => line(`${n} x ${FOODNAME[id]}`, '$' + n * PRICE[id])).join('');
     body = `<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:36px">
 <div style="width:500px;overflow:hidden;padding-bottom:6px;flex:none"><div style="height:30px;background:${NAVY};border-radius:14px"></div>
-<div class="feed" style="margin:0 20px;background:#fff;border:3px solid #8A91B0;border-top:0;padding:14px 20px 16px;font-family:'Courier New',ui-monospace,monospace;font-weight:700;font-size:26px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 rgba(31,42,92,.2)">
+<div class="feed" style="margin:0 20px;background:#fff;border:3px solid #8A91B0;border-top:0;padding:10px 20px 12px;font-family:'Courier New',ui-monospace,monospace;font-weight:700;font-size:24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 0 rgba(31,42,92,.2)">
 <div style="text-align:center;font-size:28px">★ LITTLE STAR HOTEL ★</div><div style="text-align:center;font-size:22px">Guest: ${R.who}</div>${dash}
-<div style="max-height:216px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${lines}</div>${dash}
-${line('TOTAL', '$' + R.amount, 'font-size:40px')}<div style="text-align:center;font-size:24px">Paid with ${R.how}</div><div style="text-align:center;font-size:30px;margin-top:2px">Thank you!</div></div></div>
+<div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">${lines}</div>${dash}
+${line('TOTAL', '$' + R.amount, 'font-size:36px')}${R.cash && R.cash.change > 0 ? `<div style="text-align:center;font-size:22px">Cash $${R.cash.tender} · Change $${R.cash.change}</div>` : ''}<div style="text-align:center;font-size:24px">Paid with ${R.how}</div><div style="text-align:center;font-size:30px;margin-top:2px">Thank you!</div></div></div>
 ${btn('receiptok', '', 'glow', 'height:130px;width:190px;border-radius:30px;background:#1E7B3A;color:#fff;font-size:40px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:none', ic('check', 58, 'stroke-width="3"') + 'OK')}</div>`;
+  } else if (S.money === 'pay' && S.change) {
+    const C = S.change, sum = C.tray.reduce((a, b) => a + b, 0), g = {};
+    C.tray.forEach((d) => { g[d] = (g[d] || 0) + 1; });
+    const money = (d) => card('chg', d, `${d === 1 ? 'width:104px;border-radius:50%;flex:none' : 'flex:1;border-radius:16px'};height:104px;background:${MBG[d]};color:${NAVY};font-size:42px;font-weight:700`, '$' + d, `aria-label="$${d}"`);
+    const chips = Object.keys(g).sort((a, b) => b - a).map((d) => `<span style="background:${MBG[d]};border:3px solid ${NAVY};border-radius:14px;padding:2px 14px;font-size:30px;font-weight:700">$${d} x${g[d]}</span>`).join('');
+    body = `<div style="display:flex;align-items:center;gap:18px;flex:none">
+<div style="width:96px;height:96px;border-radius:50%;background:${CREAM};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center;flex:none">${S.guest ? face(S.guest, 74) : ''}</div>
+<div style="flex:1;font-size:30px;font-weight:700;line-height:1.2">${gname()} gives you $${C.tender}<br>Bill is $${S.bill}</div>
+<div style="text-align:center;line-height:1"><div style="font-size:24px;font-weight:600">Give back</div><div style="background:${NAVY};color:#FFD23F;border-radius:22px;padding:6px 22px;font-size:60px;font-weight:700">$${C.due}</div></div></div>
+<div style="display:flex;gap:12px;flex:none">${DENOMS.map(money).join('')}</div>
+<div style="flex:1;min-height:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#F4F6FF;border-radius:20px;padding:10px 16px;overflow:hidden">${chips || '<span style="font-size:28px;font-weight:600;color:#4A5170">Tap the money to give change.</span>'}</div>
+<div style="display:flex;align-items:center;gap:12px;flex:none"><div style="flex:1;font-size:36px;font-weight:700">You gave $${sum}${sum > C.due ? ' (too much!)' : ''}</div>
+${card('chgundo', '', `width:72px;height:72px;border-radius:20px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center`, ic('undo', 38), 'aria-label="Undo"')}
+${card('chgskip', '', `height:72px;padding:0 24px;border-radius:20px;background:#fff;color:${NAVY};font-size:26px;font-weight:600`, 'Skip')}
+${btn('chgdone', '', sum === C.due ? 'glow' : '', 'height:72px;padding:0 30px;border-radius:22px;background:#1E7B3A;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;gap:10px', ic('check', 40) + 'Give change')}</div>`;
   } else if (S.money === 'pay') {
     body = `<div style="display:flex;align-items:center;justify-content:space-between;background:${CREAM};border-radius:20px;padding:8px 24px;min-height:56px;flex:none"><span style="font-size:28px;font-weight:600">Bill</span><span style="font-size:48px;font-weight:700;line-height:1">$${S.bill}</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0">${PAY.map((p) => btn('method', p[0], '', `border-radius:30px;font-size:36px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;` + (S.pay === p[0] ? `background:#FFD23F;color:${NAVY};outline:6px solid ${NAVY};outline-offset:3px` : 'background:#6B3FC4;color:#fff'), ic(p[2], 84) + p[1])).join('')}</div>
@@ -375,19 +437,30 @@ ${btn('pay', '', S.pay && S.bill > 0 ? 'glow' : '', 'height:84px;border-radius:2
 }
 
 function roomsView() {
-  const stepBtn = (n, icon) => btn('step', n, '', `flex:1;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;` + (S.step === n ? `background:#FFD23F;color:${NAVY};outline:5px solid ${NAVY};outline-offset:2px` : S.step > n ? 'background:#1E7B3A;color:#fff' : 'background:#E4E8F7;color:#4A5170'), (S.step > n ? ic('check', 30, 'stroke-width="3"') : '') + ic(icon, 40), `aria-label="${n === 1 ? 'Floor' : 'Door'}"`);
-  if (S.step === 3) {
+  const STEPLBL = ['', 'Floor', 'Door', 'Nights'];
+  const stepBtn = (n, icon) => btn('step', n, '', `flex:1;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;` + (S.step === n ? `background:#FFD23F;color:${NAVY};outline:5px solid ${NAVY};outline-offset:2px` : S.step > n ? 'background:#1E7B3A;color:#fff' : 'background:#E4E8F7;color:#4A5170'), (S.step > n ? ic('check', 30, 'stroke-width="3"') : '') + ic(icon, 40), `aria-label="${STEPLBL[n]}"`);
+  if (S.step === 4) {
     const k = S.pending ? S.pending.k : 'single';
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center">
 <div style="width:460px;height:270px;background:${NAVY};border-radius:28px;overflow:hidden;position:relative;color:#FFD23F;box-shadow:0 10px 0 rgba(31,42,92,.35);transform:rotate(-3deg)">
 <div style="position:absolute;left:0;right:0;top:56px;height:44px;background:#0C1233"></div>
 <div style="position:absolute;left:24px;top:10px">${STAR('#F5A623', 34)}</div>
+<div style="position:absolute;right:26px;top:8px;font-size:34px;font-weight:700;color:#fff">${nightsText(S.nights)}</div>
 <div style="position:absolute;left:24px;bottom:14px;font-size:104px;font-weight:700;line-height:1">${S.pending ? S.pending.num : ''}</div>
 <div style="position:absolute;right:26px;bottom:26px;color:#fff">${typeIcon(k, 80)}</div></div>
 <h2 style="margin-top:6px;font-size:48px;font-weight:700">Give the key to your guest!</h2>
 ${btn('roomdone', '', 'glow', 'height:96px;padding:0 52px;border-radius:30px;background:#1E7B3A;color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;gap:14px', ic('check', 50, 'stroke-width="2.4"') + 'Done')}</div>`;
   }
-  const row = topRow(stepBtn(1, 'lift') + stepBtn(2, 'door'), 'back');
+  const row = topRow(stepBtn(1, 'lift') + stepBtn(2, 'door') + stepBtn(3, 'moon'), 'back');
+  if (S.step === 3 && S.pending) {
+    const t = RT[S.pending.k], n = S.nights;
+    const cards = [1, 2, 3, 4, 5].map((i) => card('nights', i, `flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:26px;color:${NAVY};background:${n === i ? '#FFD23F' : CREAM}` + (n === i ? `;outline:6px solid ${NAVY};outline-offset:3px` : ''),
+      `<span style="font-size:68px;font-weight:700;line-height:1">${i}</span><span style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:84px">${Array.from({ length: i }, () => ic('moon', 28)).join('')}</span>`, `aria-label="${nightsText(i)}"`)).join('');
+    return row + `<div style="display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;font-weight:700;flex:none"><span style="color:${t.col};display:flex">${typeIcon(S.pending.k, 44)}</span>Room ${S.pending.num} · ${t.name} · $${t.price} a night</div>
+<div style="display:flex;gap:12px;flex:1;min-height:0;max-height:200px">${cards}</div>
+<div style="text-align:center;font-size:42px;font-weight:700;flex:none">${nightsText(n)} x $${t.price} = <span style="background:${NAVY};color:#FFD23F;border-radius:999px;padding:0 22px">$${n * t.price}</span></div>
+<div style="display:flex;justify-content:center;flex:none">${btn('nightsnext', '', 'glow', 'height:80px;padding:0 52px;border-radius:26px;background:#1E7B3A;color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;gap:12px', ic('check', 44, 'stroke-width="2.6"') + 'Next')}</div>`;
+  }
   if (S.step === 1) {
     const fl = FLOOR_LIST.map((n) => card('floor', n, `flex:1;display:flex;align-items:center;gap:16px;border-radius:26px;padding:0 20px;color:${NAVY};background:${S.floor === n ? '#FFD23F' : CREAM}` + (S.floor === n ? `;outline:6px solid ${NAVY};outline-offset:3px` : ''),
       `<span style="width:96px;height:96px;border-radius:50%;background:${NAVY};color:#FFD23F;font-size:64px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;flex:none">${n}</span>
@@ -406,8 +479,22 @@ ${btn('roomdone', '', 'glow', 'height:96px;padding:0 52px;border-radius:30px;bac
   return row + `<div style="display:grid;grid-template-columns:repeat(${nd === 6 ? 3 : 2},minmax(0,1fr));grid-auto-rows:${nd === 2 ? 'minmax(0,230px)' : 'minmax(0,1fr)'};align-content:${nd === 2 ? 'center' : 'stretch'};gap:16px;flex:1;min-height:0;padding-bottom:8px">${doors}</div>`;
 }
 
+function boardView() {
+  let free = 0;
+  const rows = FLOOR_LIST.map((n) => `<div style="flex:1;display:flex;align-items:center;gap:14px;border:4px solid ${NAVY};border-radius:24px;padding:0 16px;background:${CREAM}">
+<span style="width:80px;height:80px;border-radius:50%;background:${NAVY};color:#FFD23F;font-size:${String(n).length > 1 ? 44 : 52}px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;flex:none">${n}</span>
+<span style="display:flex;gap:8px;flex:1;justify-content:flex-end">${FLOORS[n].map((k, i) => {
+    const num = n * 100 + i + 1, occ = S.occ.find((o) => o.num === num), stat = TAKEN[n].includes(i), t = RT[k];
+    if (!occ && !stat) free++;
+    const st = `width:86px;height:92px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:22px;font-weight:700;line-height:1;color:${NAVY};` + (occ ? `background:#FFD23F;border:4px solid ${NAVY}` : stat ? 'background:#D9DCE8;border:3px dashed #8A91B0;color:#4A5170' : `background:#fff;border:3px solid ${t.col}`);
+    const mid = occ ? face(occ.guest, 48) : stat ? bear(46) : `<span style="color:${t.col};display:flex">${typeIcon(k, 42)}</span>`;
+    return `<span aria-label="Room ${num}, ${occ ? NAMES[occ.guest] : stat ? 'has a guest' : 'free'}" style="${st}">${num}${mid}</span>`;
+  }).join('')}</span></div>`).join('');
+  return topRow(`<div style="flex:1;font-size:32px;font-weight:700;padding-left:8px">Room board · ${free} free</div>`) + `<div style="display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;padding-bottom:4px">${rows}</div>`;
+}
+
 function right() {
-  const views = { home: homeView, food: foodView, phone: phoneView, money: moneyView, rooms: roomsView };
+  const views = { home: homeView, food: foodView, phone: phoneView, money: moneyView, rooms: roomsView, board: boardView };
   return `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
 <section style="flex:1;min-height:0;background:#fff;border:4px solid ${NAVY};border-radius:32px;padding:20px;display:flex;flex-direction:column;gap:14px">${views[S.view]()}</section>${tools()}</div>`;
 }
@@ -420,11 +507,11 @@ function render() {
 const oops = (note, extra = {}) => { snd('oops'); set({ note, ...extra }); };
 const A = {
   mute: () => { S.muted = !S.muted; lsSet(S.muted); render(); if (!S.muted) snd('pop'); },
-  guest: (k) => { snd('bell'); set({ guest: k, stars: 1, view: 'home', note: `Ding! ${NAMES[k]} is here.` }); },
+  guest: (k) => { snd('bell'); clearTimeout(timers.req); set({ guest: k, stars: 1, view: 'home', nights: 1, reqDone: 0, reqWait: false, req: WANTS_REQ[k] ? { type: 'nights', n: 1 + Math.floor(Math.random() * 3) } : null, reqLeft: WANTS_REQ[k] ? 2 : 0, note: `Ding! ${NAMES[k]} is here.` }); },
   home: () => { snd('nav'); stopCall(); set({ view: 'home', calling: null, phase: 0, note: S.checkedIn ? `${NAMES[S.guest]} is in Room ${S.room}.` : S.guest ? `${NAMES[S.guest]} is here.` : 'Who is here?' }); },
   view: (v) => {
     snd('nav'); stopCall();
-    const notes = { food: S.checkedIn ? `Taking an order for Room ${S.room}.` : 'Check in a guest first.', phone: 'Call, message or wake up?', money: S.bill ? 'Time to pay!' : 'Pay or count with the calculator.' };
+    const notes = { food: S.checkedIn ? `Taking an order for Room ${S.room}.` : 'Check in a guest first.', phone: 'Call, message or wake up?', money: S.bill ? 'Time to pay!' : 'Pay or count with the calculator.', board: 'Yellow rooms have our guests!' };
     set({ view: v, calling: null, phase: 0, note: notes[v] });
   },
   checkin: () => {
@@ -433,20 +520,27 @@ const A = {
     snd('nav'); set({ view: 'rooms', step: 1, pending: null, note: 'Which floor? Tap a number.' });
   },
   floor: (n) => { snd('nav'); set({ floor: +n, step: 2, note: 'Tap a free door for your guest.' }); },
-  step: (n) => { n = +n; if (n === 1) { snd('nav'); set({ step: 1, note: 'Which floor? Tap a number.' }); } else { snd('nav'); set({ step: 2, note: 'Tap a free door for your guest.' }); } },
+  step: (n) => { n = +n; snd('nav'); if (n === 1) set({ step: 1, note: 'Which floor? Tap a number.' }); else if (n === 2) set({ step: 2, note: 'Tap a free door for your guest.' }); else if (S.pending) set({ step: 3, note: 'How many nights?' }); else oops('Pick a door first.'); },
   back: () => { snd('nav'); if (S.step > 1) set({ step: S.step - 1, note: S.step === 2 ? 'Which floor? Tap a number.' : 'Tap a free door for your guest.' }); else set({ view: 'home', note: `${gname()} is here.` }); },
-  door: (i) => { snd('keycard'); set({ pending: { num: S.floor * 100 + (+i) + 1, k: FLOORS[S.floor][+i] }, step: 3, note: 'Give the key to your guest. Smile!' }); },
+  door: (i) => { snd('keycard'); set({ pending: { num: S.floor * 100 + (+i) + 1, k: FLOORS[S.floor][+i] }, nights: 1, step: 3, note: 'How many nights? Tap a number.' }); },
+  nights: (i) => { snd('key', +i); set({ nights: +i }); },
+  nightsnext: () => {
+    if (S.req && S.req.type === 'nights' && S.req.n !== S.nights) return oops(`${gname()} wants ${nightsText(S.req.n)}! Look at the picture.`);
+    snd('nav'); set({ step: 4, note: 'Give the key to your guest. Smile!' });
+  },
   taken: () => oops('Someone is sleeping there!'),
   roomdone: () => {
-    const num = S.pending.num;
-    const rt = RT[S.pending.k];
-    snd('checkin'); set({ occ: [...S.occ, num], checkedIn: true, room: num, view: 'home', stars: 2, bill: S.bill + rt.price, unpaid: { room: { num, name: rt.name, price: rt.price }, items: S.unpaid.items }, note: `Welcome, ${NAMES[S.guest]}! Room ${num} costs $${rt.price}.` });
+    const num = S.pending.num, rt = RT[S.pending.k], n = S.nights, tot = rt.price * n;
+    const patch = { occ: [...S.occ, { num, guest: S.guest }], checkedIn: true, room: num, view: 'home', stars: Math.max(S.stars, 2), bill: S.bill + tot, unpaid: { room: { num, name: rt.name, price: rt.price, nights: n }, items: S.unpaid.items } };
+    const msg = `Welcome, ${gname()}! Room ${num}, ${nightsText(n)}: $${tot}.`;
+    if (S.req && S.req.type === 'nights') fulfill(msg, patch); else { snd('checkin'); set({ ...patch, note: msg }); }
   },
   checkout: () => {
     if (!S.checkedIn) return oops('Nobody to check out yet.');
+    if (reqActive()) return oops(`${gname()} still wants something! Look at the picture.`, { view: 'home' });
     if (S.bill > 0) return oops('Pay the bill first!', { view: 'money', money: 'pay' });
-    snd('checkout');
-    set({ occ: S.occ.filter((n) => n !== S.room), guest: null, checkedIn: false, room: null, pending: null, ordered: false, pay: null, receipt: null, unpaid: { room: null, items: {} }, qty: {}, stack: [], msgs: [], wake: { h: 7, mode: 'pick' }, view: 'home', stars: 5, note: 'Bye bye! Great job, Charlie!' });
+    snd('checkout'); clearTimeout(timers.req);
+    set({ occ: S.occ.filter((o) => o.num !== S.room), guest: null, checkedIn: false, room: null, pending: null, nights: 1, req: null, reqLeft: 0, reqWait: false, reqDone: 0, change: null, ordered: false, pay: null, receipt: null, unpaid: { room: null, items: {} }, qty: {}, stack: [], msgs: [], wake: { h: 7, mode: 'pick' }, view: 'home', stars: 5, note: 'Bye bye! Great job, Charlie!' });
   },
   /* food */
   meal: (m) => { snd('nav'); set({ meal: m }); },
@@ -455,16 +549,21 @@ const A = {
   send: () => {
     if (!S.checkedIn) return oops('Check in a guest first.');
     if (!count()) return oops('Tap some food first.');
-    const t = total(); snd('order');
+    if (S.req && S.req.type === 'food' && !Object.entries(S.req.items).every(([id, n]) => (S.qty[id] || 0) >= n)) return oops(`Check the picture! ${gname()} wants other food.`);
+    const t = total(), isReq = S.req && S.req.type === 'food';
     const items = { ...S.unpaid.items }; Object.entries(S.qty).forEach(([id, n]) => { items[id] = (items[id] || 0) + n; });
-    set({ bill: S.bill + t, unpaid: { room: S.unpaid.room, items }, ordered: true, qty: {}, stack: [], stars: Math.max(S.stars, 3), note: 'Order sent! The kitchen is cooking.' });
+    const patch = { bill: S.bill + t, unpaid: { room: S.unpaid.room, items }, ordered: true, qty: {}, stack: [], stars: Math.max(S.stars, 3) };
+    if (isReq) fulfill(`Yum! ${gname()} loves it!`, patch); else { snd('order'); set({ ...patch, note: 'Order sent! The kitchen is cooking.' }); }
   },
   /* phone */
   ptab: (t) => { snd('nav'); stopCall(); set({ phone: t, calling: null, phase: 0 }); },
   call: (i) => {
     stopCall(); snd('ring'); set({ calling: +i, phase: 0 });
     timers.ring2 = setTimeout(() => snd('ring'), 1100);
-    timers.call = setTimeout(() => { snd('pickup'); set({ phase: 1 }); }, 2200);
+    timers.call = setTimeout(() => {
+      snd('pickup');
+      if (S.req && S.req.type === 'call' && S.req.who === WHO[+i]) fulfill(`${WHO[+i]} is coming for ${gname()}!`, { phase: 1 }); else set({ phase: 1 });
+    }, 2200);
   },
   hang: () => { stopCall(); snd('hangup'); set({ calling: null, phase: 0 }); },
   msg: (i) => {
@@ -475,6 +574,10 @@ const A = {
   hour: (n) => { snd('key', +n); set({ wake: { ...S.wake, h: +n } }); },
   setalarm: () => {
     if (!S.guest) return oops('Who is here? Pick a guest first.');
+    if (S.req && S.req.type === 'wake') {
+      if (S.wake.h !== S.req.h) return oops(`${gname()} wants ${S.req.h} o'clock! Look at the picture.`);
+      return fulfill(`Wake-up call set for ${S.wake.h}. Thank you, Charlie!`, { wake: { ...S.wake, mode: 'set' } });
+    }
     snd('alarmset'); set({ wake: { ...S.wake, mode: 'set' }, note: `Wake-up call set for ${S.wake.h}.` });
   },
   wakechange: () => { snd('nav'); set({ wake: { ...S.wake, mode: 'pick' } }); },
@@ -486,10 +589,16 @@ const A = {
   pay: () => {
     if (!S.bill) return oops('The bill is $0. Nothing to pay!');
     if (!S.pay) return oops('Pick how to pay first.');
-    const how = PAY.find((p) => p[0] === S.pay)[1];
-    snd('cash'); setTimeout(() => snd('receipt'), 500);
-    set({ receipt: { who: gname(), room: S.unpaid.room, items: { ...S.unpaid.items }, amount: S.bill, how }, unpaid: { room: null, items: {} }, bill: 0, pay: null, stars: Math.max(S.stars, 4), note: 'Thank you! The bill is paid.' });
+    if (S.pay === 'cash' && S.counting) {
+      const tender = tenderFor(S.bill), due = tender - S.bill;
+      if (due > 0) { snd('cash'); return set({ change: { tender, due, tray: [] }, note: `${gname()} gives you $${tender}.` }); }
+    }
+    finishPay(S.pay === 'cash' ? { tender: S.bill, change: 0 } : null);
   },
+  chg: (d) => { const C = S.change; C.tray.push(+d); snd('coin'); const sum = C.tray.reduce((a, b) => a + b, 0); S.note = sum > C.due ? 'Too much! Tap undo.' : sum === C.due ? 'Perfect! Tap Give change.' : `Give back $${C.due - sum} more.`; render(); },
+  chgundo: () => { const C = S.change; if (!C.tray.length) return oops('Nothing to undo.'); C.tray.pop(); snd('undo'); render(); },
+  chgdone: () => { const C = S.change, sum = C.tray.reduce((a, b) => a + b, 0); if (sum !== C.due) return oops(`Count again. Give back $${C.due}.`); finishPay({ tender: C.tender, change: C.due }); },
+  chgskip: () => { const C = S.change; finishPay({ tender: C.tender, change: C.due }); },
   receiptok: () => { snd('nav'); set({ receipt: null }); },
   digit: (d) => {
     const c = S.calc; snd('key', +d);
@@ -511,6 +620,12 @@ A.cop = (o) => {
     c.op = null; c.fresh = true; return render();
   }
 };
+
+function finishPay(cash) {
+  const how = PAY.find((p) => p[0] === S.pay)[1];
+  snd('cash'); setTimeout(() => snd('receipt'), 500);
+  set({ receipt: { who: gname(), room: S.unpaid.room, items: { ...S.unpaid.items }, amount: S.bill, how, cash }, change: null, unpaid: { room: null, items: {} }, bill: 0, pay: null, stars: Math.max(S.stars, 4), note: 'Thank you! The bill is paid.' });
+}
 
 /* ---------- wiring ---------- */
 const stage = document.getElementById('stage');

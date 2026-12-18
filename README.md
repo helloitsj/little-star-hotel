@@ -26,3 +26,11 @@ Every button lifts, presses down and makes a sound. The speaker button turns sou
 - `index.html` - the whole app (vanilla JS, sounds made with Web Audio, no files to download)
 - `sw.js` - lets it work offline; updates show up on the next open
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` - home screen icon
+
+## v5 additions
+
+- **Guests:** Daddy, Mommy, Ollie, plus Charlie's classmates **Alexandra** and **Natasha**.
+- **Guests with requests (Alexandra, Natasha):** a picture bubble shows what they want (nights, food, wake-up time, taxi/towels). Charlie must match it. Each classmate makes 3 requests in a row.
+- **Multiple nights:** new Nights step (1 to 5) after choosing a door. Receipt shows `N nights x $price`.
+- **Room board:** 4th button shows every room. Yellow = Charlie's guest (with face), bear = other guests, outlined icon = free.
+- **Counting:** paying cash gives a tender ($20/$50/$100/$200) and Charlie taps $1/$5/$10/$20/$50 to give the right change. "Skip" finishes with exact change.
