@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Star Hotel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Star Hotel">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FFF1D6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F2A5C;--cream:#FFF1D6;--sh:rgba(31,42,92,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--cream);overscroll-behavior:none;touch-action:manipulation}
+body{font-family:'Fredoka','Arial Rounded MT Bold',system-ui,sans-serif;color:var(--navy)}
+#stage{position:absolute;left:50%;top:50%;width:1180px;height:820px;padding:24px;display:flex;flex-direction:column;gap:16px;transform-origin:center;background:var(--cream)}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+h1,h2,p{margin:0}
+svg{flex:none}
+/* every button: lifts, presses down, darkens */
+.btn{box-shadow:0 7px 0 var(--sh);transition:transform .07s,box-shadow .07s,filter .07s}
+.btn:active{transform:translateY(6px) scale(.97);box-shadow:0 1px 0 var(--sh);filter:brightness(.85)}
+.btn:focus-visible{outline:5px solid #1F2A5C;outline-offset:3px}
+.card{border:4px solid var(--navy);box-shadow:0 6px 0 var(--sh);transition:transform .07s,box-shadow .07s,filter .07s}
+.card:active{transform:translateY(5px) scale(.97);box-shadow:0 1px 0 var(--sh);filter:brightness(.88)}
+.on{outline:6px solid var(--navy);outline-offset:3px}
+.tick{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;background:#1E7B3A;color:#fff;display:flex;align-items:center;justify-content:center;border:4px solid #fff;animation:pop .25s}
+.flash{animation:flash .6s}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--navy);margin:0 6px;animation:blink 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+.shake{animation:wig .5s infinite}
+.rip{position:fixed;width:24px;height:24px;border-radius:50%;border:7px solid #F5A623;transform:translate(-50%,-50%);pointer-events:none;animation:rip .5s ease-out forwards;z-index:9}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(6);opacity:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes flash{0%{background:#FFD23F;color:#1F2A5C}100%{}}
+@keyframes blink{from{opacity:.2}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion: reduce){.rip{display:none}.dot,.shake{animation:none}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+'use strict';
+/* ---------- icons ---------- */
+const P = {
+  key:'<circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v4M15 12v3"/>',
+  exit:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+  fork:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2.2 1.8-3 4.5-3 8h3v10"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  towel:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M8 13v3M12 13v3M16 13v3"/>',
+  bowl:'<path d="M4 12h16a8 8 0 0 1-16 0zM9 3c-1 1.5 1 2.5 0 4M15 3c-1 1.5 1 2.5 0 4"/>',
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  person:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2z"/>',
+  cloche:'<path d="M3 17a9 9 0 0 1 18 0zM2 20h20M12 5V3"/>',
+  bucket:'<path d="M5 9h14l-2 12H7zM8 9a4 4 0 0 1 8 0"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  on:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  off:'<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>',
+  trash:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.500 9.500h.01M18.500 14.500h.01"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M5.500 15h4"/>',
+  tap:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18.500h2"/>',
+  coins:'<circle cx="9" cy="9" r="6"/><circle cx="15.500" cy="15.500" r="6" fill="#fff"/><path d="M15.500 13v5"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.500 9.500h4a1.800 1.800 0 0 1 0 3.500h-3a1.800 1.800 0 0 0 0 3.500h4"/>'
+};
+const ic = (n, s = 46, extra = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${P[n]}</svg>`;
+const FOODSVG = {
+  pancakes:'<ellipse cx="32" cy="48" rx="24" ry="8" fill="#C98B3C"/><ellipse cx="32" cy="38" rx="24" ry="8" fill="#E5A64F"/><ellipse cx="32" cy="28" rx="24" ry="8" fill="#F0BC6B"/><rect x="26" y="19" width="12" height="8" rx="2" fill="#FFD23F"/>',
+  pizza:'<path d="M32 60L7 14q25-12 50 0z" fill="#F5B83D"/><path d="M7 14q25-12 50 0" stroke="#C98B3C" stroke-width="6" fill="none"/><circle cx="25" cy="26" r="4.500" fill="#C8381F"/><circle cx="39" cy="29" r="4.500" fill="#C8381F"/><circle cx="32" cy="43" r="4.500" fill="#C8381F"/>',
+  burger:'<path d="M8 28a24 18 0 0 1 48 0z" fill="#E5A64F"/><rect x="6" y="30" width="52" height="7" rx="3.500" fill="#4CAF50"/><rect x="8" y="37" width="48" height="10" rx="5" fill="#6B3F24"/><path d="M8 49h48a4 4 0 0 1-4 8H12a4 4 0 0 1-4-8z" fill="#E5A64F"/>',
+  icecream:'<path d="M18 30h28L32 61z" fill="#E5A64F"/><circle cx="32" cy="22" r="15" fill="#F58FB3"/><circle cx="32" cy="7" r="4" fill="#C8381F"/>',
+  juice:'<path d="M15 16h34l-4 44H19z" fill="#F5A623"/><path d="M15 16h34l-1.200 12H16.200z" fill="#FFD23F"/><path d="M38 4l5 13" stroke="#1F2A5C" stroke-width="4" stroke-linecap="round"/>',
+  fruit:'<circle cx="32" cy="38" r="21" fill="#C8381F"/><path d="M32 17c0-6 3-10 8-11" stroke="#3E7B2F" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="44" cy="13" rx="9" ry="4.500" fill="#4CAF50"/>'
+};
+const food = (id, s = 78) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${FOODSVG[id]}</svg>`;
+
+/* ---------- sounds (made with the Web Audio API, no files) ---------- */
+let ac = null, master = null;
+function audio() {
+  if (!ac) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    ac = new C(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination);
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, dur = .15, type = 'sine', vol = .5, when = 0, slide = 0) {
+  if (S.muted) return; const a = audio(); if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .02);
+}
+function noise(dur = .2, vol = .3, when = 0, hp = 2000) {
+  if (S.muted) return; const a = audio(); if (!a) return;
+  const t = a.currentTime + when, n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol;
+  s.connect(f); f.connect(g); g.connect(master); s.start(t);
+}
+const SND = {
+  tick: () => tone(660, .05, 'triangle', .25),
+  nav: () => { tone(523, .09, 'triangle', .35); tone(784, .12, 'triangle', .35, .07); },
+  pop: () => tone(400, .12, 'sine', .5, 0, 500),
+  clear: () => tone(500, .18, 'sine', .35, 0, -300),
+  key: (i = 0) => tone([392, 440, 494, 523, 587, 659, 698, 784, 880, 988][i % 10], .18, 'triangle', .45),
+  op: () => tone(300, .12, 'square', .18),
+  equals: () => { tone(523, .1, 'triangle', .4); tone(659, .1, 'triangle', .4, .08); tone(784, .2, 'triangle', .4, .16); },
+  checkin: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .35, 'triangle', .4, i * .1)),
+  checkout: () => { [784, 659, 523].forEach((f, i) => tone(f, .3, 'triangle', .4, i * .12)); noise(.25, .2, .4, 400); },
+  order: () => { [1319, 1319].forEach((f, i) => tone(f, .5, 'sine', .4, i * .22)); tone(660, .4, 'triangle', .25, .5); },
+  ring: () => { [0, .22].forEach((w) => { tone(440, .18, 'sine', .35, w); tone(480, .18, 'sine', .35, w); }); },
+  pickup: () => { noise(.06, .3, 0, 800); tone(880, .12, 'sine', .4, .08); },
+  hangup: () => { tone(400, .15, 'square', .2); tone(300, .25, 'square', .2, .17); },
+  send: () => { noise(.25, .15, 0, 3000); tone(500, .25, 'sine', .35, 0, 700); },
+  receive: () => { tone(988, .15, 'sine', .45); tone(1319, .3, 'sine', .45, .12); },
+  coin: () => { tone(1568, .1, 'square', .2); tone(2093, .3, 'square', .2, .08); },
+  cash: () => { noise(.15, .3, 0, 1500); tone(1760, .5, 'sine', .45, .1); tone(2349, .6, 'sine', .4, .2); [0, .1, .2].forEach((w) => noise(.05, .2, .25 + w, 4000)); },
+  oops: () => { tone(220, .18, 'sawtooth', .3); tone(165, .3, 'sawtooth', .3, .15); },
+  sad: () => tone(300, .3, 'sine', .3, 0, -100)
+};
+const snd = (n, ...a) => { try { SND[n](...a); } catch (e) {} };
+
+/* ---------- state ---------- */
+const FOOD = [['pancakes', 'Pancakes', 5], ['pizza', 'Pizza', 8], ['burger', 'Burger', 7], ['icecream', 'Ice cream', 3], ['juice', 'Juice', 2], ['fruit', 'Fruit', 4]];
+const CONTACTS = [
+  ['Front Desk', 'person', '#0F7F7A', 'Hello! Little Star Hotel. How can I help you?'],
+  ['Room Service', 'cloche', '#C8381F', 'Hello! What food would you like today?'],
+  ['Housekeeping', 'bucket', '#6B3FC4', 'I am bringing clean towels right now!'],
+  ['Mom', 'heart', '#A8286E', 'Hi sweetie! I love you!']
+];
+const QUICK = [
+  ['I need towels', 'towel', '#0F7F7A', 'Towels are on the way!'],
+  ['I am hungry', 'bowl', '#C8381F', 'Please look at the food menu!'],
+  ['Thank you!', 'heart', '#6B3FC4', 'You are welcome!'],
+  ['Wake me up at 7', 'clock', '#2455C7', 'Your wake-up call is set!']
+];
+const PAY = [['cash', 'Cash', '#1E7B3A'], ['card', 'Card', '#2455C7'], ['phone', 'Phone', '#6B3FC4'], ['coins', 'Coins', '#B25E00']];
+const emptyQty = () => ({ pancakes: 0, pizza: 0, burger: 0, icecream: 0, juice: 0, fruit: 0 });
+let S = { view: 'home', checkedIn: false, bill: 0, qty: emptyQty(), calc: { cur: '0', acc: null, op: null, fresh: true }, calling: null, phase: 0, msgs: [], pay: null, payMsg: '', note: 'Welcome to Little Star Hotel!', muted: false };
+try { S.muted = localStorage.getItem('lsh-muted') === '1'; } catch (e) {}
+let timers = { call: 0, ring: 0, msg: 0 };
+
+/* ---------- rendering ---------- */
+const NAVY = '#1F2A5C';
+const dockBtn = (v, label, icon, bg, fg = '#fff') =>
+  `<button class="btn ${S.view === v ? 'on' : ''}" data-act="go" data-arg="${v}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:108px;border-radius:26px;font-size:24px;font-weight:600;background:${bg};color:${fg}">${ic(icon)}${label}</button>`;
+
+function view() {
+  const trayCount = Object.values(S.qty).reduce((a, b) => a + b, 0);
+  const trayTotal = FOOD.reduce((a, [id, , p]) => a + S.qty[id] * p, 0);
+  if (S.view === 'home') return `
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+      <svg width="200" height="200" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48a22 22 0 0 1 44 0z" fill="#F5A623" stroke="#1F2A5C" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="48" width="52" height="9" rx="4.500" fill="#1F2A5C"/><rect x="29.500" y="14" width="5" height="8" fill="#1F2A5C"/><circle cx="32" cy="12" r="5" fill="#1F2A5C"/><path d="M20 40a12 12 0 0 1 8-9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      <h2 style="font-size:48px;font-weight:700">${S.checkedIn ? 'Room 12 is ready!' : 'Welcome!'}</h2>
+      <p style="font-size:30px;font-weight:500;max-width:560px;line-height:1.3">${S.checkedIn ? 'Order food, call the front desk, or send a message.' : 'Tap the green Check in button to get your room.'}</p>
+    </div>`;
+  if (S.view === 'food') return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+      <h2 style="font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('fork', 40)}Restaurant menu</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;flex:1;min-height:0">
+        ${FOOD.map(([id, name, price]) => { const n = S.qty[id]; return `
+        <button class="card" data-act="add" data-arg="${id}" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:24px;background:${n ? '#FFD23F' : '#FFF1D6'}">
+          ${n ? `<span class="tick" style="font-size:26px;font-weight:700;width:52px;height:52px">${n}</span>` : ''}
+          ${food(id)}
+          <span style="font-size:28px;font-weight:600;line-height:1">${name}</span>
+          <span style="background:${NAVY};color:#FFD23F;border-radius:999px;padding:2px 18px;font-size:26px;font-weight:700">$${price}</span>
+        </button>`; }).join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;height:84px">
+        <div style="flex:1;font-size:30px;font-weight:600">Tray: ${trayCount ? trayCount + (trayCount === 1 ? ' thing' : ' things') + ' · $' + trayTotal : 'empty'}</div>
+        <button class="btn" data-act="clear" style="height:76px;padding:0 26px;border-radius:22px;background:#fff;border:4px solid ${NAVY};font-size:28px;font-weight:600;display:flex;align-items:center;gap:10px">${ic('trash', 34)}Clear</button>
+        <button class="btn" data-act="send" style="height:76px;padding:0 30px;border-radius:22px;background:#1E7B3A;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('cloche', 38)}Send to kitchen</button>
+      </div>
+    </div>`;
+  if (S.view === 'calc') {
+    const keys = ['7', '8', '9', '+', '4', '5', '6', '−', '1', '2', '3', '×', 'C', '0', '.', '='];
+    const sty = (k) => { const c = '+−×'.includes(k) ? ['#2455C7', '#fff'] : k === '=' ? ['#1E7B3A', '#fff'] : k === 'C' ? ['#C8381F', '#fff'] : ['#FFF1D6', NAVY]; return `background:${c[0]};color:${c[1]}`; };
+    return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0">
+      <h2 style="font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('calc', 40)}Calculator</h2>
+      <div style="background:${NAVY};border-radius:22px;padding:10px 24px;text-align:right;color:#FFD23F">
+        <div style="font-size:24px;font-weight:500;color:#C9D2F5;min-height:30px">${S.calc.acc !== null ? parseFloat(S.calc.acc.toFixed(6)) + ' ' + S.calc.op : ''}</div>
+        <div style="font-size:64px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums">${S.calc.cur}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;flex:1;min-height:0">
+        ${keys.map((k) => `<button class="btn" data-act="key" data-arg="${k}" style="border-radius:20px;font-size:44px;font-weight:700;${sty(k)}">${k}</button>`).join('')}
+      </div>
+    </div>`;
+  }
+  if (S.view === 'call') {
+    if (!S.calling) return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+      <h2 style="font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('phone', 40)}Who do you want to call?</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;flex:1;min-height:0">
+        ${CONTACTS.map(([name, icon, color]) => `
+        <button class="card" data-act="call" data-arg="${name}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:26px;background:#FFF1D6;font-size:32px;font-weight:600">
+          <span style="width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:${color}">${ic(icon, 60)}</span>${name}
+        </button>`).join('')}
+      </div>
+    </div>`;
+    const c = CONTACTS.find((x) => x[0] === S.calling);
+    return `
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+      <div class="${S.phase === 0 ? 'shake' : ''}" style="width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:${c[2]}">${ic(c[1], 96)}</div>
+      <h2 style="font-size:52px;font-weight:700">${c[0]}</h2>
+      ${S.phase === 0
+        ? `<div style="font-size:34px;font-weight:600;height:48px;display:flex;align-items:center">Ringing<span class="dot" style="margin-left:14px"></span><span class="dot"></span><span class="dot"></span></div>`
+        : `<div class="flash" style="font-size:34px;font-weight:600;min-height:48px;max-width:560px;line-height:1.25;padding:6px 18px;border-radius:18px">${c[3]}</div>`}
+      <button class="btn" data-act="hang" style="height:96px;padding:0 48px;border-radius:28px;background:#C8381F;color:#fff;font-size:38px;font-weight:700;margin-top:10px;display:flex;align-items:center;gap:14px">${ic('phone', 52, 'style="transform:rotate(135deg)"')}End call</button>
+    </div>`;
+  }
+  if (S.view === 'msg') return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+      <h2 style="font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('chat', 40)}Messages</h2>
+      <div id="thread" style="flex:1;min-height:0;overflow-y:auto;background:#F4F6FD;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px">
+        ${S.msgs.length ? S.msgs.map((m, i) => `<div class="${m.from === 'hotel' && i === S.msgs.length - 1 && S.msgs.length !== lastLen ? 'flash' : ''}" style="max-width:70%;padding:10px 20px;border-radius:22px;font-size:28px;font-weight:500;line-height:1.25;${m.from === 'me' ? 'align-self:flex-end;background:#2455C7;color:#fff' : 'align-self:flex-start;background:#FFE9B0;color:' + NAVY}">${m.text}</div>`).join('') : `<div style="margin:auto;font-size:30px;font-weight:500;text-align:center">Tap a message to send it to the hotel.</div>`}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:6px">
+        ${QUICK.map(([text, icon, color]) => `<button class="btn" data-act="msg" data-arg="${text}" style="height:80px;border-radius:22px;background:${color};color:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:14px">${ic(icon, 40)}${text}</button>`).join('')}
+      </div>
+    </div>`;
+  if (S.view === 'pay') return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0">
+      <h2 style="font-size:38px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('wallet', 40)}How will you pay?</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0">
+        ${PAY.map(([id, name, color]) => `
+        <button class="card ${S.pay === id ? 'on' : ''}" data-act="pick" data-arg="${id}" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:26px;font-size:32px;font-weight:600;background:${S.pay === id ? '#FFD23F' : '#FFF1D6'}">
+          ${S.pay === id ? `<span class="tick">${ic('check', 30)}</span>` : ''}
+          <span style="color:${color}">${ic({ cash: 'cash', card: 'card', phone: 'tap', coins: 'coins' }[id], 96)}</span>${name}
+        </button>`).join('')}
+      </div>
+      <div style="font-size:28px;font-weight:600;min-height:40px;padding:2px 12px;border-radius:14px">${S.payMsg}</div>
+      <div style="display:flex;align-items:center;gap:16px;height:88px">
+        <div style="flex:1;font-size:36px;font-weight:700;display:flex;align-items:center;gap:12px">${ic('coin', 44)}Bill: $${S.bill}</div>
+        <button class="btn" data-act="pay" style="height:84px;padding:0 44px;border-radius:24px;background:#1E7B3A;color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;gap:14px">${ic('check', 44)}Pay now</button>
+      </div>
+    </div>`;
+  return '';
+}
+
+let lastNote = null, lastLen = 0;
+function render() {
+  const st = document.getElementById('stage');
+  st.innerHTML = `
+  <header style="display:flex;align-items:center;gap:14px;height:56px">
+    <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z" fill="#F5A623" stroke="#1F2A5C" stroke-width="1.600" stroke-linejoin="round"/></svg>
+    <h1 style="font-size:46px;font-weight:700;line-height:1;flex:1">Little Star Hotel</h1>
+    <button class="btn" data-act="mute" aria-label="${S.muted ? 'Sound is off. Tap to turn on' : 'Sound is on. Tap to turn off'}" style="width:72px;height:56px;border-radius:18px;background:${S.muted ? '#fff' : '#FFD23F'};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center;--sh:rgba(31,42,92,.4)">${ic(S.muted ? 'off' : 'on', 36)}</button>
+  </header>
+  <div style="display:flex;gap:20px;flex:1;min-height:0">
+    <div style="width:340px;display:flex;flex-direction:column;gap:14px">
+      <section aria-label="Hotel display" style="flex:1;min-height:0;background:${NAVY};border-radius:32px;padding:22px;display:flex;flex-direction:column;gap:14px;color:#FFD23F;box-shadow:0 8px 0 rgba(31,42,92,.35)">
+        <div style="display:flex;gap:16px;align-items:flex-end">
+          <div style="width:112px"><div style="font-size:20px;font-weight:600;color:#C9D2F5;display:flex;align-items:center;gap:6px">${ic('key', 22)}ROOM</div><div style="font-size:84px;font-weight:700;line-height:1">${S.checkedIn ? '12' : '--'}</div></div>
+          <div style="flex:1;text-align:right;min-width:0"><div style="font-size:20px;font-weight:600;color:#C9D2F5;display:flex;align-items:center;gap:6px;justify-content:flex-end">${ic('coin', 22)}BILL</div><div style="font-size:72px;font-weight:700;line-height:1.1">$${S.bill}</div></div>
+        </div>
+        <div style="align-self:flex-start;padding:6px 18px;border-radius:999px;font-size:22px;font-weight:600;color:${NAVY};background:${S.checkedIn ? '#7FE3A0' : '#FFD23F'};display:flex;align-items:center;gap:8px">${S.checkedIn ? ic('check', 24) : ''}${S.checkedIn ? 'Checked in' : 'Not checked in'}</div>
+        <div style="height:3px;background:#3A4780"></div>
+        <div id="note" class="${S.note !== lastNote ? 'flash' : ''}" aria-live="polite" style="flex:1;font-size:26px;font-weight:600;line-height:1.25;color:#fff;border-radius:14px;padding:4px 6px">${S.note}</div>
+      </section>
+      <button class="btn" data-act="in" style="height:130px;border-radius:30px;background:#0F7F7A;color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px">${ic('key', 56)}Check in</button>
+      <button class="btn" data-act="out" style="height:130px;border-radius:30px;background:#A8286E;color:#fff;font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px">${ic('exit', 56)}Check out</button>
+    </div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <section style="flex:1;min-height:0;background:#fff;border:4px solid ${NAVY};border-radius:32px;padding:20px;display:flex;flex-direction:column">${view()}</section>
+      <nav aria-label="Hotel buttons" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-bottom:7px">
+        ${dockBtn('food', 'Food', 'fork', '#C8381F')}${dockBtn('calc', 'Calculator', 'calc', '#2455C7')}${dockBtn('call', 'Call', 'phone', '#1E7B3A')}${dockBtn('msg', 'Message', 'chat', '#6B3FC4')}${dockBtn('pay', 'Pay', 'wallet', '#F5A623', NAVY)}
+      </nav>
+    </div>
+  </div>`;
+  lastNote = S.note; lastLen = S.msgs.length;
+  const th = document.getElementById('thread'); if (th) th.scrollTop = th.scrollHeight;
+}
+const set = (o) => { Object.assign(S, o); render(); };
+
+/* ---------- actions ---------- */
+function compute(a, op, b) { b = parseFloat(b); const r = op === '+' ? a + b : op === '−' ? a - b : a * b; return String(parseFloat(r.toFixed(6))).slice(0, 10); }
+function stopCall() { clearTimeout(timers.call); clearInterval(timers.ring); }
+const A = {
+  go: (v) => { stopCallIfLeaving(v); snd('nav'); set({ view: v }); },
+  in: () => { if (S.checkedIn) { snd('oops'); set({ note: 'You are already in Room 12!' }); } else { snd('checkin'); set({ checkedIn: true, view: 'home', note: 'Welcome! Your room is number 12.' }); } },
+  out: () => {
+    if (!S.checkedIn) { snd('oops'); return set({ note: 'You need to check in first!' }); }
+    if (S.bill > 0) { snd('sad'); return set({ view: 'pay', note: 'Pay your bill, then check out.' }); }
+    stopCall(); snd('checkout'); set({ checkedIn: false, view: 'home', calling: null, msgs: [], pay: null, payMsg: '', note: 'Goodbye! Come back soon!' });
+  },
+  mute: () => { S.muted = !S.muted; try { localStorage.setItem('lsh-muted', S.muted ? '1' : '0'); } catch (e) {} render(); if (!S.muted) snd('nav'); },
+  add: (id) => { snd('pop'); S.qty[id]++; render(); },
+  clear: () => { snd('clear'); set({ qty: emptyQty() }); },
+  send: () => {
+    const total = FOOD.reduce((a, [id, , p]) => a + S.qty[id] * p, 0);
+    if (!total) { snd('oops'); return set({ note: 'Tap the food you want first!' }); }
+    snd('order'); set({ bill: S.bill + total, view: 'home', qty: emptyQty(), note: 'The kitchen is cooking your food! $' + total + ' added to your bill.' });
+  },
+  key: (k) => {
+    let { cur, acc, op, fresh } = S.calc;
+    if (/^[0-9]$/.test(k)) { snd('key', +k); cur = (fresh || cur === '0') ? k : (cur.length < 9 ? cur + k : cur); fresh = false; }
+    else if (k === '.') { snd('key', 3); if (fresh) { cur = '0.'; fresh = false; } else if (!cur.includes('.')) cur += '.'; }
+    else if (k === 'C') { snd('clear'); cur = '0'; acc = null; op = null; fresh = true; }
+    else if (k === '=') { snd('equals'); if (acc !== null && op) { cur = compute(acc, op, cur); acc = null; op = null; fresh = true; } }
+    else { snd('op'); if (acc !== null && op && !fresh) cur = compute(acc, op, cur); acc = parseFloat(cur); op = k; fresh = true; }
+    set({ calc: { cur, acc, op, fresh } });
+  },
+  call: (name) => {
+    stopCall(); snd('ring'); set({ calling: name, phase: 0 });
+    timers.ring = setInterval(() => snd('ring'), 1700);
+    timers.call = setTimeout(() => { clearInterval(timers.ring); snd('pickup'); set({ phase: 1 }); }, 3400);
+  },
+  hang: () => { stopCall(); snd('hangup'); set({ calling: null, phase: 0 }); },
+  msg: (text) => {
+    const q = QUICK.find((x) => x[0] === text);
+    snd('send'); S.msgs = [...S.msgs, { from: 'me', text }].slice(-6); render();
+    clearTimeout(timers.msg);
+    timers.msg = setTimeout(() => { snd('receive'); S.msgs = [...S.msgs, { from: 'hotel', text: q[3] }].slice(-6); render(); }, 1300);
+  },
+  pick: (id) => { snd('coin'); set({ pay: id, payMsg: '' }); },
+  pay: () => {
+    if (!S.bill) { snd('oops'); return set({ payMsg: 'Your bill is $0. Nothing to pay!' }); }
+    if (!S.pay) { snd('oops'); return set({ payMsg: 'Pick how to pay first.' }); }
+    const name = PAY.find((p) => p[0] === S.pay)[1];
+    snd('cash'); set({ bill: 0, payMsg: 'Paid with ' + name + '. Thank you!', note: 'Thank you! Your bill is paid.' });
+  }
+};
+function stopCallIfLeaving(v) { if (v !== 'call' && S.calling) { stopCall(); S.calling = null; S.phase = 0; } }
+
+/* ---------- wiring ---------- */
+const stage = document.getElementById('stage');
+stage.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  audio(); snd('tick');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const r = document.createElement('div'); r.className = 'rip'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 520);
+  }
+  if (navigator.vibrate) navigator.vibrate(15);
+});
+stage.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  A[b.dataset.act](b.dataset.arg);
+});
+function fit() { const k = Math.min(innerWidth / 1180, innerHeight / 820); stage.style.transform = 'translate(-50%,-50%) scale(' + k + ')'; }
+addEventListener('resize', fit); addEventListener('orientationchange', fit);
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+fit(); render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
