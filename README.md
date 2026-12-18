@@ -1,12 +1,28 @@
 # Little Star Hotel
 
-A pretend-play hotel app for a 5-year-old. Check in and out, order food, use the calculator, make calls, send messages and pay. Big buttons, icons, sounds, and press feedback.
+A pretend-play hotel front desk for a 5-year-old. The child is Charlie, owner and receptionist. The guests are Daddy, Mommy and Ollie.
 
-No build step: `index.html` is the whole app (sounds are generated in the browser).
+Runs in a browser on an iPad. No accounts, no ads, no internet needed after the first load.
 
-## Put it on an iPad
-1. Open the Pages link for this repo in Safari.
-2. Tap Share, then Add to Home Screen.
-3. Open it from the Home Screen icon. It runs full-screen.
+## What Charlie can do
 
-Tip: turn on Guided Access (Settings, Accessibility) to keep a child inside the app. The iPad's side switch or Silent mode mutes the sounds.
+- **Who is here?** Tap Daddy, Mommy or Ollie to ring the bell.
+- **Check in**: pick a floor (1-4), then a room. Each floor has 2 Single, 2 Family, 1 Suite and 1 Penthouse room. Taken rooms show a teddy bear.
+- **Food**: Breakfast, Lunch and Dinner tabs with 6 foods each. Tap to add, undo, send to the kitchen.
+- **Phone**: call the guest, Kitchen, Housekeeping or Taxi; send picture messages; set a wake-up call (6, 7 or 8 o'clock).
+- **Money**: pick Cash, Card or Phone, get a printed receipt, or use the calculator.
+- **Check out** once the bill is paid. Glowing buttons show the next step; the stars at the top count progress.
+
+Every button lifts, presses down and makes a sound. The speaker button turns sound off.
+
+## Put it on the iPad
+
+1. Enable GitHub Pages: repo **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+2. Open `https://helloitsj.github.io/little-star-hotel/` in Safari on the iPad.
+3. Tap Share → **Add to Home Screen**. It opens full screen like an app.
+
+## Files
+
+- `index.html` - the whole app (vanilla JS, sounds made with Web Audio, no files to download)
+- `sw.js` - lets it work offline; updates show up on the next open
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` - home screen icon
