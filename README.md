@@ -34,3 +34,8 @@ Every button lifts, presses down and makes a sound. The speaker button turns sou
 - **Multiple nights:** new Nights step (1 to 5) after choosing a door. Receipt shows `N nights x $price`.
 - **Room board:** 4th button shows every room. Yellow = Charlie's guest (with face), bear = other guests, outlined icon = free.
 - **Counting:** paying cash gives a tender ($20/$50/$100/$200) and Charlie taps $1/$5/$10/$20/$50 to give the right change. "Skip" finishes with exact change.
+
+## v7
+
+- **6th friend:** tap the green plus on "Who is here?" to pick Boy or Girl and spell a name. Saved on the tablet. Pencil badge edits it.
+- **Home button = reset:** the house button clears the guest, bill, rooms and requests for a fresh start (the new friend and sound setting stay).
