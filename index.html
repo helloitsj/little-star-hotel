@@ -273,12 +273,13 @@ const tenderFor = (b) => [20, 50, 100, 200].find((t) => t >= b) || Math.ceil(b /
 const btn = (act, arg, cls, style, inner, extra = '') => `<button class="btn ${cls}" data-act="${act}" data-arg="${arg == null ? '' : arg}" style="${style}" ${extra}>${inner}</button>`;
 const card = (act, arg, style, inner, extra = '') => `<button class="card" data-act="${act}" data-arg="${arg == null ? '' : arg}" style="${style}" ${extra}>${inner}</button>`;
 const tab = (act, arg, active, color, icon, label) => btn(act, arg, '', `flex:1;height:64px;border-radius:20px;font-size:28px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;` + (active ? `background:#FFD23F;color:${NAVY};outline:5px solid ${NAVY};outline-offset:2px` : `background:${color};color:#fff`), ic(icon, 34) + label);
-const topRow = (tabs, backAct = 'home') => `<div style="display:flex;align-items:center;gap:12px;height:72px;flex:none">${card(backAct, '', `width:72px;height:64px;border-radius:20px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center`, ic(backAct === 'home' ? 'home' : 'back', 38), `aria-label="${backAct === 'home' ? 'Home' : 'Back'}"`)}${tabs}</div>`;
+const topRow = (tabs, backAct = 'home') => `<div style="display:flex;align-items:center;gap:12px;height:72px;flex:none">${backAct === 'home' ? '' : card(backAct, '', `width:72px;height:64px;border-radius:20px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center`, ic(backAct === 'home' ? 'home' : 'back', 38), `aria-label="${backAct === 'home' ? 'Home' : 'Back'}"`)}${tabs}</div>`;
 const typeIcon = (k, s) => ic(k, s, 'stroke-width="2"');
 
 /* ---------- header, display, buttons ---------- */
 function header() {
   return `<header style="display:flex;align-items:center;gap:14px;height:56px;flex:none">
+${card('home', '', `height:56px;width:84px;border-radius:999px;background:${NAVY};color:#FFD23F;display:flex;align-items:center;justify-content:center`, ic('home', 38, 'stroke-width="2.4"'), 'aria-label="Home: start over"')}
 ${STAR('#F5A623', 52)}
 <h1 style="font-size:46px;font-weight:700;line-height:1;flex:1">Little Star Hotel</h1>
 ${card('mute', '', `height:56px;width:72px;border-radius:999px;background:#fff;color:${NAVY};display:flex;align-items:center;justify-content:center`, ic(S.muted ? 'off' : 'on', 34), `aria-label="${S.muted ? 'Sound off' : 'Sound on'}"`)}
