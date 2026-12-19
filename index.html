@@ -334,13 +334,13 @@ function friendCard() {
 function makeView() {
   const F = S.fd, ok = F.name && F.gender;
   const gbtn = (g, label) => card('fgender', g, `flex:1;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:38px;font-weight:700;color:${NAVY};background:${F.gender === g ? '#FFD23F' : CREAM}` + (F.gender === g ? `;outline:5px solid ${NAVY};outline-offset:3px` : ''), `<span style="display:flex">${face(g, 56)}</span>${label}`);
-  const keys = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => card('fkey', c, `border-radius:14px;font-size:32px;font-weight:700;color:${NAVY};background:${CREAM}`, c)).join('');
+  const keys = [['QWERTYUIOP', 0], ['ASDFGHJKL', 5], ['ZXCVBNM', 15]].map(([row, pad]) => `<div style="display:flex;gap:8px;flex:1;min-height:0;padding:0 ${pad}%">${row.split('').map((c) => card('fkey', c, `flex:1;border-radius:14px;font-size:32px;font-weight:700;color:${NAVY};background:${CREAM}`, c)).join('')}</div>`).join('');
   return topRow(`<div style="flex:1;font-size:34px;font-weight:700;padding-left:8px">Add a new friend</div>`, 'fcancel') +
 `<div style="display:flex;gap:14px;flex:none">${gbtn('boy', 'Boy')}${gbtn('girl', 'Girl')}</div>
 <div style="display:flex;gap:12px;flex:none;align-items:center"><div style="width:84px;height:84px;border-radius:50%;background:${CREAM};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center;flex:none">${face(F.gender || 'unknown', 62)}</div>
 <div style="flex:1;height:72px;background:${NAVY};color:#FFD23F;border-radius:20px;display:flex;align-items:center;padding:0 22px;font-size:46px;font-weight:700;overflow:hidden" aria-live="polite">${F.name || '<span style="color:#8A91B0;font-size:30px;font-weight:600">Type a name</span>'}</div>
 ${card('fdel', '', `width:88px;height:72px;border-radius:20px;background:#fff;color:#C8381F;display:flex;align-items:center;justify-content:center`, ic('undo', 40), 'aria-label="Erase a letter"')}</div>
-<div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;flex:1;min-height:0">${keys}</div>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0">${keys}</div>
 ${btn('fsave', '', ok ? 'glow' : '', `height:70px;border-radius:24px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;` + (ok ? 'background:#1E7B3A;color:#fff' : 'background:#C9CEE3;color:#4A5170'), ic('check', 40, 'stroke-width="3"') + 'Save friend')}`;
 }
 function homeView() {
