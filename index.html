@@ -105,11 +105,40 @@ const FACE = {
 };
 const BEAR = '<circle cx="14" cy="16" r="9" fill="#8B5A2B"/><circle cx="50" cy="16" r="9" fill="#8B5A2B"/><circle cx="32" cy="36" r="24" fill="#B77A3E"/><ellipse cx="32" cy="44" rx="11" ry="8" fill="#F0D2A8"/><circle cx="24" cy="32" r="3" fill="#1F2A5C"/><circle cx="40" cy="32" r="3" fill="#1F2A5C"/><ellipse cx="32" cy="41" rx="4" ry="3" fill="#1F2A5C"/><path d="M26 48q6 5 12 0" stroke="#1F2A5C" stroke-width="2" fill="none" stroke-linecap="round"/>';
 FACE.alexandra = '<path d="M10 46c-3-26 6-38 22-38s25 12 22 38c-1 7-3 11-6 13V36H16v23c-3-2-5-6-6-13z" fill="#E3B84A"/><circle cx="32" cy="38" r="19" fill="#F6D2B0"/><path d="M13 35c8 0 15-6 19-14 4 8 11 14 19 14 0-14-8-24-19-24S13 21 13 35z" fill="#E3B84A"/><path d="M47 14l-9-5v11zM47 14l9-5v11z" fill="#F58FB3"/><circle cx="47" cy="14" r="2.6" fill="#C8381F"/><circle cx="25" cy="39" r="2.6" fill="#1F2A5C"/><circle cx="39" cy="39" r="2.6" fill="#1F2A5C"/><circle cx="21" cy="46" r="3" fill="#F4A6A6" opacity=".7"/><circle cx="43" cy="46" r="3" fill="#F4A6A6" opacity=".7"/><path d="M26 48q6 5 12 0" stroke="#C8381F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-FACE.natasha = '<circle cx="13" cy="15" r="9" fill="#2B1A12"/><circle cx="51" cy="15" r="9" fill="#2B1A12"/><circle cx="32" cy="39" r="20" fill="#C98E5E"/><path d="M12 34c1-14 9-21 20-21s19 7 20 21c-7-4-13-10-20-10s-13 6-20 10z" fill="#2B1A12"/><rect x="7" y="21" width="12" height="4" rx="2" fill="#FFD23F"/><rect x="45" y="21" width="12" height="4" rx="2" fill="#FFD23F"/><circle cx="25" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="39" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="21" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><circle cx="43" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><path d="M23 48q9 9 18 0z" fill="#fff" stroke="#1F2A5C" stroke-width="2" stroke-linejoin="round"/>';
+FACE.natasha = '<path d="M46 13c10-1 15 7 13 17-1 7-4 12-7 15 1-9-1-15-6-19z" fill="#2B1A12"/><circle cx="32" cy="39" r="20" fill="#C98E5E"/><path d="M12 34c1-14 9-21 20-21s19 7 20 21c-7-4-13-10-20-10s-13 6-20 10z" fill="#2B1A12"/><circle cx="46" cy="17" r="4" fill="#FFD23F" stroke="#1F2A5C" stroke-width="1.4"/><circle cx="25" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="39" cy="40" r="2.8" fill="#1F2A5C"/><circle cx="21" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><circle cx="43" cy="47" r="3.2" fill="#E58A7A" opacity=".6"/><path d="M23 48q9 9 18 0z" fill="#fff" stroke="#1F2A5C" stroke-width="2" stroke-linejoin="round"/>';
 FACE.boy = '<circle cx="32" cy="40" r="20" fill="#E8B88A"/><path d="M12 38c-2-18 8-27 21-27 12 0 20 8 19 27-3-8-8-12-14-13-7 3-17 4-26 13z" fill="#2B1A12"/><circle cx="25" cy="42" r="2.8" fill="#1F2A5C"/><circle cx="39" cy="42" r="2.8" fill="#1F2A5C"/><circle cx="21" cy="48" r="3" fill="#E58A7A" opacity=".6"/><circle cx="43" cy="48" r="3" fill="#E58A7A" opacity=".6"/><path d="M26 50q6 5 12 0" stroke="#C8381F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
 FACE.girl = '<circle cx="9" cy="42" r="7" fill="#3A2216"/><circle cx="55" cy="42" r="7" fill="#3A2216"/><circle cx="32" cy="40" r="20" fill="#E8B88A"/><path d="M12 38c0-16 8-25 20-25s20 9 20 25c-6-3-12-9-20-14-8 5-14 11-20 14z" fill="#3A2216"/><path d="M12 30q20-12 40 0" stroke="#0F7F7A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="25" cy="42" r="2.8" fill="#1F2A5C"/><circle cx="39" cy="42" r="2.8" fill="#1F2A5C"/><circle cx="21" cy="48" r="3" fill="#E58A7A" opacity=".6"/><circle cx="43" cy="48" r="3" fill="#E58A7A" opacity=".6"/><path d="M26 50q6 5 12 0" stroke="#C8381F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
 FACE.unknown = '<circle cx="32" cy="34" r="24" fill="#E4E8F7" stroke="#8A91B0" stroke-width="3" stroke-dasharray="6 5"/><text x="32" y="46" text-anchor="middle" font-size="34" font-weight="700" fill="#8A91B0">?</text>';
-const face = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${FACE[k === 'friend' ? (S.friend ? S.friend.gender : 'unknown') : k]}</svg>`;
+/* ---------- character design ---------- */
+const SKINS = ['#FBE0C8', '#F2C9A0', '#E0A878', '#B97A4E', '#8A5535', '#5E3A22'];
+const HAIRS = ['#2B1A12', '#6B4226', '#C98B3C', '#E3B84A', '#C8381F', '#7B4FC4'];
+const STYLES = ['boy', 'girl', 'puffs', 'long', 'ponytail'];
+const EXTRAS = ['none', 'glasses', 'bow', 'crown'];
+const DEF_LOOK = { skin: 1, hair: 0, style: 'boy', extra: 'none' };
+const looks = (f) => ({ ...DEF_LOOK, ...(f && f.gender ? { style: f.gender } : {}), ...(f || {}) });
+function designFace(f) {
+  const L = looks(f), sk = SKINS[L.skin] || SKINS[1], hr = HAIRS[L.hair] || HAIRS[0];
+  const dark = (L.skin | 0) >= 3, mouth = dark ? '#FFB3A0' : '#C8381F', OL = ' stroke="#1F2A5C" stroke-width="1.4" stroke-linejoin="round"';
+  const eyes = '<circle cx="25" cy="41" r="4.3" fill="#fff"/><circle cx="39" cy="41" r="4.3" fill="#fff"/><circle cx="25" cy="41" r="2.6" fill="#1F2A5C"/><circle cx="39" cy="41" r="2.6" fill="#1F2A5C"/><circle cx="21" cy="48" r="3" fill="#E58A7A" opacity="' + (dark ? '.8' : '.55') + '"/><circle cx="43" cy="48" r="3" fill="#E58A7A" opacity="' + (dark ? '.8' : '.55') + '"/><path d="M26 50q6 5 12 0" stroke="' + mouth + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const head = '<circle cx="32" cy="40" r="20" fill="' + sk + '"' + OL + '/>';
+  let back = '', front = '';
+  if (L.style === 'girl') { back = '<circle cx="9" cy="42" r="7" fill="' + hr + '"' + OL + '/><circle cx="55" cy="42" r="7" fill="' + hr + '"' + OL + '/>'; front = '<path d="M12 38c0-16 8-25 20-25s20 9 20 25c-6-3-12-9-20-14-8 5-14 11-20 14z" fill="' + hr + '"' + OL + '/>'; }
+  else if (L.style === 'puffs') { back = '<circle cx="13" cy="19" r="9" fill="' + hr + '"' + OL + '/><circle cx="51" cy="19" r="9" fill="' + hr + '"' + OL + '/>'; front = '<path d="M12 36c1-14 9-22 20-22s19 8 20 22c-6-3-12-9-20-11-8 2-14 8-20 11z" fill="' + hr + '"' + OL + '/>'; }
+  else if (L.style === 'ponytail') { back = '<path d="M46 13c10-1 15 7 13 17-1 7-4 12-7 15 1-9-1-15-6-19z" fill="' + hr + '"' + OL + '/>'; front = '<path d="M12 34c1-14 9-21 20-21s19 7 20 21c-7-4-13-10-20-10s-13 6-20 10z" fill="' + hr + '"' + OL + '/><circle cx="46" cy="17" r="4" fill="#FFD23F" stroke="#1F2A5C" stroke-width="1.4"/>'; }
+  else if (L.style === 'long') { back = '<path d="M9 44c-3-24 6-34 23-34s26 10 23 34c0 8-3 13-7 15V38H16v21c-4-2-7-7-7-15z" fill="' + hr + '"' + OL + '/>'; front = '<path d="M12 36c8-2 16-8 20-15 4 7 12 13 20 15 0-14-8-23-20-23S12 22 12 36z" fill="' + hr + '"' + OL + '/>'; }
+  else front = '<path d="M12 38c-2-18 8-27 21-27 12 0 20 8 19 27-3-8-8-12-14-13-7 3-17 4-26 13z" fill="' + hr + '"' + OL + '/>';
+  let ex = '';
+  if (L.extra === 'glasses') ex = '<circle cx="25" cy="41" r="6.6" fill="#fff" fill-opacity=".6" stroke="#fff" stroke-width="5"/><circle cx="39" cy="41" r="6.6" fill="#fff" fill-opacity=".6" stroke="#fff" stroke-width="5"/><circle cx="25" cy="41" r="6.6" fill="none" stroke="#1F2A5C" stroke-width="2.2"/><circle cx="39" cy="41" r="6.6" fill="none" stroke="#1F2A5C" stroke-width="2.2"/><path d="M31.600 41h.8" stroke="#1F2A5C" stroke-width="2.2"/>';
+  else if (L.extra === 'bow') ex = '<path d="M45 19l-11-6v13zM45 19l11-6v13z" fill="#F58FB3" stroke="#1F2A5C" stroke-width="1.6" stroke-linejoin="round"/><circle cx="45" cy="19" r="3.4" fill="#C8381F" stroke="#1F2A5C" stroke-width="1.2"/>';
+  else if (L.extra === 'crown') ex = '<path d="M23 21l1.500-11 7.500 5.500 7.500-5.500 1.500 11z" fill="#FFD23F" stroke="#1F2A5C" stroke-width="1.800" stroke-linejoin="round"/><circle cx="32" cy="17.500" r="1.900" fill="#C8381F" stroke="#1F2A5C" stroke-width="1"/>';
+  return back + head + front + eyes + ex;
+}
+const cleanName = (n, fb) => { const t = typeof n === 'string' ? n.replace(/[^A-Za-z ]/g, '').trim().slice(0, 10) : ''; return t || fb; };
+// To add another editable classmate: add an entry here, plus NAMES, WANTS_REQ and a FACE.<id> default drawing.
+const CLASSMATES = { alexandra: { skin: 0, hair: 3, style: 'long', extra: 'bow' }, natasha: { skin: 2, hair: 0, style: 'ponytail', extra: 'none' } };
+const LOOKS = (() => { try { return JSON.parse(localStorage.getItem('lsh-looks')) || {}; } catch (e) { return {}; } })();
+const saveLooks = () => { try { localStorage.setItem('lsh-looks', JSON.stringify(LOOKS)); } catch (e) {} };
+const face = (k, s, f, crop) => '<svg width="' + s + '" height="' + s + '" viewBox="' + (crop ? '2 6 60 60' : '0 0 64 64') + '" aria-hidden="true">' + (f ? designFace(f) : LOOKS[k] ? designFace(LOOKS[k]) : (k === 'friend' ? (S.friend ? designFace(S.friend) : FACE.unknown) : FACE[k])) + '</svg>';
 const bear = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${BEAR}</svg>`;
 
 /* ---------- sounds (Web Audio, no files) ---------- */
@@ -169,6 +198,8 @@ const snd = (n, ...a) => { try { SND[n](...a); } catch (e) {} };
 
 /* ---------- data ---------- */
 const NAMES = { daddy: 'Daddy', mommy: 'Mommy', ollie: 'Ollie', alexandra: 'Alexandra', natasha: 'Natasha' };
+const DEFNAMES = { ...NAMES };
+Object.keys(CLASSMATES).forEach((k) => { if (LOOKS[k] && LOOKS[k].name) NAMES[k] = cleanName(LOOKS[k].name, DEFNAMES[k]); });
 const FAMILY = ['daddy', 'mommy', 'ollie'], FRIENDS = ['alexandra', 'natasha'];
 const WANTS_REQ = { alexandra: true, natasha: true };
 const WHO = [null, 'Kitchen', 'Housekeeping', 'Taxi'];
@@ -204,12 +235,17 @@ const QUICK = [
 const PAY = [['cash', 'Cash', 'cash'], ['card', 'Card', 'card'], ['phone', 'Phone', 'tap']];
 
 /* ---------- state ---------- */
-const loadFriend = () => { try { const f = JSON.parse(localStorage.getItem('lsh-friend')); return f && f.name && f.gender ? f : null; } catch (e) { return null; } };
+const storeOk = (() => { try { localStorage.setItem('lsh-t', '1'); localStorage.removeItem('lsh-t'); return true; } catch (e) { return false; } })();
+const NOSAVE = ' Changes will not be remembered on this iPad.';
+const loadFriend = () => { try { const f = JSON.parse(localStorage.getItem('lsh-friend')); return f && cleanName(f.name, '') ? { ...f, name: cleanName(f.name, '') } : null; } catch (e) { return null; } };
+const loadDraft = () => { try { const d = JSON.parse(localStorage.getItem('lsh-draft')); return d && typeof d === 'object' ? { name: '', ...DEF_LOOK, ...d, name: cleanName(d.name, ''), tab: 'look' } : null; } catch (e) { return null; } };
+const saveDraft = () => { if (S.friend || CLASSMATES[S.fd.who]) return; try { localStorage.setItem('lsh-draft', JSON.stringify({ name: S.fd.name, skin: S.fd.skin, hair: S.fd.hair, style: S.fd.style, extra: S.fd.extra })); } catch (e) {} };
+const clearDraft = () => { try { localStorage.removeItem('lsh-draft'); } catch (e) {} };
 const saveFriend = (f) => { try { localStorage.setItem('lsh-friend', JSON.stringify(f)); } catch (e) {} };
 const lsGet = () => { try { return localStorage.getItem('lsh-muted') === '1'; } catch (e) { return false; } };
 const lsSet = (v) => { try { localStorage.setItem('lsh-muted', v ? '1' : '0'); } catch (e) {} };
 const S = {
-  friend: loadFriend(), fd: { name: '', gender: null },
+  friend: loadFriend(), fd: { name: '', tab: 'look', ...DEF_LOOK },
   muted: lsGet(), guest: null, checkedIn: false, room: null, roomType: null, occ: [], pending: null, nights: 1, req: null, reqLeft: 0, reqWait: false, reqDone: 0, change: null, counting: true,
   ordered: false, bill: 0, stars: 0, note: 'Welcome to Little Star Hotel, Charlie!',
   view: 'home', meal: 'breakfast', qty: {}, stack: [],
@@ -218,6 +254,7 @@ const S = {
   money: 'pay', pay: null, receipt: null, unpaid: { room: null, items: {} }, calc: { cur: '0', acc: 0, op: null, fresh: false },
   step: 1, floor: 10
 };
+if (!storeOk) S.note += NOSAVE;
 const S0 = JSON.stringify(S);
 if (S.friend) NAMES.friend = S.friend.name;
 function resetAll() {
@@ -326,22 +363,42 @@ function tools() {
 }
 
 /* ---------- panel views ---------- */
+const pen = (who, label) => '<span data-act="fedit" data-arg="' + who + '" role="button" aria-label="' + label + '" class="card" style="position:absolute;right:-6px;top:-6px;width:64px;height:64px;border-radius:50%;background:#FFD23F;color:' + NAVY + ';display:flex;align-items:center;justify-content:center">' + ic('pencil', 34, 'stroke-width="2.6"') + '</span>';
 function friendCard() {
   const base = `width:190px;height:190px;border-radius:32px;color:${NAVY};font-size:32px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`;
   if (!S.friend) return card('fnew', '', base + `;background:#fff;border:4px dashed ${NAVY};font-size:30px`, `<span style="width:104px;height:104px;border-radius:50%;background:#1E7B3A;color:#fff;display:flex;align-items:center;justify-content:center">${ic('plus', 64, 'stroke-width="3.2"')}</span>New friend`).replace('class="card"', 'class="card glow"');
-  return `<div style="position:relative">${card('guest', 'friend', base + `;background:${CREAM}`, face('friend', 110) + S.friend.name)}<span data-act="fedit" role="button" aria-label="Change name or boy or girl" class="card" style="position:absolute;right:-12px;top:-12px;width:64px;height:64px;border-radius:50%;background:#FFD23F;color:${NAVY};display:flex;align-items:center;justify-content:center">${ic('pencil', 34, 'stroke-width="2.6"')}</span></div>`;
+  return `<div style="position:relative">${card('guest', 'friend', base + `;background:${CREAM}`, face('friend', 110) + '<span style="max-width:172px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + S.friend.name + '</span>')}${pen('friend', 'Change look or name')}</div>`;
 }
 function makeView() {
-  const F = S.fd, ok = F.name && F.gender;
-  const gbtn = (g, label) => card('fgender', g, `flex:1;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:38px;font-weight:700;color:${NAVY};background:${F.gender === g ? '#FFD23F' : CREAM}` + (F.gender === g ? `;outline:5px solid ${NAVY};outline-offset:3px` : ''), `<span style="display:flex">${face(g, 56)}</span>${label}`);
-  const keys = [['QWERTYUIOP', 0], ['ASDFGHJKL', 5], ['ZXCVBNM', 15]].map(([row, pad]) => `<div style="display:flex;gap:8px;flex:1;min-height:0;padding:0 ${pad}%">${row.split('').map((c) => card('fkey', c, `flex:1;border-radius:14px;font-size:32px;font-weight:700;color:${NAVY};background:${CREAM}`, c)).join('')}</div>`).join('');
-  return topRow(`<div style="flex:1;font-size:34px;font-weight:700;padding-left:8px">Add a new friend</div>`, 'fcancel') +
-`<div style="display:flex;gap:14px;flex:none">${gbtn('boy', 'Boy')}${gbtn('girl', 'Girl')}</div>
-<div style="display:flex;gap:12px;flex:none;align-items:center"><div style="width:84px;height:84px;border-radius:50%;background:${CREAM};border:4px solid ${NAVY};display:flex;align-items:center;justify-content:center;flex:none">${face(F.gender || 'unknown', 62)}</div>
-<div style="flex:1;height:72px;background:${NAVY};color:#FFD23F;border-radius:20px;display:flex;align-items:center;padding:0 22px;font-size:46px;font-weight:700;overflow:hidden" aria-live="polite">${F.name || '<span style="color:#8A91B0;font-size:30px;font-weight:600">Type a name</span>'}</div>
-${card('fdel', '', `width:88px;height:72px;border-radius:20px;background:#fff;color:#C8381F;display:flex;align-items:center;justify-content:center`, ic('undo', 40), 'aria-label="Erase a letter"')}</div>
-<div style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0">${keys}</div>
-${btn('fsave', '', ok ? 'glow' : '', `height:70px;border-radius:24px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;` + (ok ? 'background:#1E7B3A;color:#fff' : 'background:#C9CEE3;color:#4A5170'), ic('check', 40, 'stroke-width="3"') + 'Save friend')}`;
+  const F = S.fd, L = looks(F), mate = CLASSMATES[F.who], tab = F.tab || 'look';
+  const tick = '<span style="position:absolute;right:-9px;top:-9px;width:32px;height:32px;border-radius:50%;background:' + NAVY + ';color:#FFD23F;display:flex;align-items:center;justify-content:center">' + ic('check', 22, 'stroke-width="4.6"') + '</span>';
+  const row = (act, icon, tint, items, r) => '<div style="display:flex;gap:10px;flex:1;min-height:46px;align-items:stretch"><div style="width:44px;flex:none;display:flex;align-items:center;justify-content:center;color:' + NAVY + '" aria-hidden="true">' + icon + '</div>' + items.map((v, i) => { const on = r.on(v, i); return card(act, i, 'position:relative;flex:none;width:calc((100% - 104px) / 6);border-radius:22px;display:flex;align-items:center;justify-content:center;background:' + (on ? '#FFD23F' : tint) + (on ? ';outline:5px solid ' + NAVY + ';outline-offset:2px' : ''), r.html(v, i) + (on ? tick : ''), 'aria-label="' + r.label + ' ' + (i + 1) + ' of ' + items.length + (on ? ', chosen' : '') + '"'); }).join('') + '</div>';
+  const swatch = (c) => '<span style="width:46px;height:46px;border-radius:50%;background:' + c + ';border:3px solid ' + NAVY + ';display:block"></span>';
+  const svgI = (inner) => '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  const I_SKIN = ic('person', 34), I_HAIR = svgI('<path d="M6 21c-3-6 3-9 0-17M12 21c-3-6 3-9 0-17M18 21c-3-6 3-9 0-17"/>'), I_STYLE = svgI('<path d="M4 7h16M6 7v11M10 7v11M14 7v11M18 7v11"/>'), I_EXTRA = svgI('<path d="M12 3l2.600 5.600 6 .8-4.400 4.200 1.100 6L12 16.700 6.700 19.600l1.100-6L3.400 9.400l6-.8z"/>');
+  const look = '<div style="display:flex;gap:14px;flex:1;min-height:0">' +
+    '<div style="width:230px;flex:none;border-radius:32px;background:' + CREAM + ';border:4px solid ' + NAVY + ';display:flex;align-items:center;justify-content:center">' + face(null, 190, L, true) + '</div>' +
+    '<div style="flex:1;display:flex;flex-direction:column;gap:10px;min-width:0">' +
+    row('fskin', I_SKIN, CREAM, SKINS, { on: (v, i) => i === L.skin, html: (v) => swatch(v), label: 'Skin color' }) +
+    row('fhair', I_HAIR, CREAM, HAIRS, { on: (v, i) => i === L.hair, html: (v) => swatch(v), label: 'Hair color' }) +
+    row('fstyle', I_STYLE, CREAM, STYLES, { on: (v) => v === L.style, html: (v) => face(null, 54, { ...L, style: v, extra: 'none' }, true), label: 'Hair style' }) +
+    row('fextra', I_EXTRA, CREAM, EXTRAS, { on: (v) => v === L.extra, html: (v) => face(null, 54, { ...L, extra: v }, true), label: 'Extra' }) +
+    '</div></div>';
+  const key = (c, label, st) => card('fkey', c, 'flex:1;border-radius:14px;font-size:32px;font-weight:700;color:' + NAVY + ';background:' + CREAM + (st || ''), label || c);
+  const krow = (inner, pad) => '<div style="display:flex;gap:6px;flex:1;min-height:0;padding:0 ' + pad + '%">' + inner + '</div>';
+  const delKey = card('fdel', '', 'flex:1.6;border-radius:14px;background:#fff;color:#C8381F;display:flex;align-items:center;justify-content:center', '<svg width="48" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6.500-7z"/><path d="M12.500 9.500l5 5M17.500 9.500l-5 5"/></svg>', 'aria-label="Erase a letter"');
+  const keys = krow('QWERTYUIOP'.split('').map((c) => key(c)).join(''), 0) + krow('ASDFGHJKL'.split('').map((c) => key(c)).join(''), 5) +
+    krow('ZXCVBNM'.split('').map((c) => key(c)).join('') + delKey, 5) + krow(card('fkey', ' ', 'flex:1;border-radius:14px;background:' + CREAM + ';color:' + NAVY + ';display:flex;align-items:center;justify-content:center', '<svg width="120" height="24" viewBox="0 0 120 24" aria-hidden="true"><path d="M6 6v12h108V6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'aria-label="Space"'), 22);
+  const name = '<div style="display:flex;gap:12px;flex:none;align-items:center"><div style="width:76px;height:76px;border-radius:50%;background:' + CREAM + ';border:4px solid ' + NAVY + ';display:flex;align-items:center;justify-content:center;flex:none">' + face(null, 62, L, true) + '</div>' +
+    '<div style="flex:1;height:64px;background:' + NAVY + ';color:#FFD23F;border-radius:20px;display:flex;align-items:center;padding:0 22px;font-size:46px;font-weight:700;overflow:hidden;white-space:pre" aria-live="polite">' + (F.name || '<span style="color:#8A91B0;font-weight:600">' + (mate ? DEFNAMES[F.who] : 'Star') + '</span>') + '</div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">' + keys + '</div>';
+  const dot = '<span style="position:absolute;right:14px;top:10px;width:18px;height:18px;border-radius:50%;background:#F5A623;border:3px solid #fff"></span>';
+  const tabBtn = (t, label, icon, mark) => card('ftab', t, 'position:relative;flex:1;height:58px;border-radius:22px;font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;color:' + NAVY + ';background:' + (tab === t ? '#FFD23F' : CREAM) + (tab === t ? ';outline:5px solid ' + NAVY + ';outline-offset:2px' : ''), icon + label + (mark ? dot : ''));
+  const next = tab === 'look' && !mate
+    ? btn('ftab', 'name', 'glow', 'height:64px;border-radius:24px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;background:#2455C7;color:#fff', ic('pencil', 38, 'stroke-width="2.6"') + 'Next: name')
+    : btn('fsave', '', 'glow', 'height:64px;border-radius:24px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;background:#1E7B3A;color:#fff', ic('check', 40, 'stroke-width="3"') + (mate ? 'Save' : 'Save friend'));
+  return topRow('<div style="flex:1;font-size:34px;font-weight:700;padding-left:8px">' + (mate ? 'Change ' + NAMES[F.who] : (F.who === 'friend' ? 'Change friend' : 'Add a new friend')) + '</div>', 'fcancel') +
+    ('<div style="display:flex;gap:14px;flex:none">' + tabBtn('look', 'Look', face(null, 44, L, true), false) + tabBtn('name', 'Name', ic('pencil', 34, 'stroke-width="2.6"'), !mate && !F.name) + '</div>') + (tab === 'look' ? look : name) + (mate ? '<div style="display:flex;gap:12px;flex:none"><div style="width:230px;display:flex;flex-direction:column">' + card('freset', '', 'height:64px;border-radius:24px;border:4px solid ' + (S.rc ? '#C8381F' : NAVY) + ';background:' + (S.rc ? '#C8381F' : '#fff') + ';color:' + (S.rc ? '#fff' : NAVY) + ';font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px', ic('undo', 36, 'stroke-width="2.6"') + (S.rc ? 'Sure?' : 'Original'), 'aria-label="' + (S.rc ? 'Tap again to go back to the original look and name' : 'Back to the original look and name') + '"') + '</div><div style="flex:1;display:flex;flex-direction:column;min-width:0">' + next + '</div></div>' : next);
 }
 function homeView() {
   const r = ready();
@@ -349,7 +406,7 @@ function homeView() {
     const hat = `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48a22 22 0 0 1 44 0z" fill="#F5A623" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round"/><rect x="6" y="48" width="52" height="9" rx="4.5" fill="${NAVY}"/><circle cx="32" cy="12" r="5" fill="${NAVY}"/><rect x="29.500" y="14" width="5" height="8" fill="${NAVY}"/></svg>`;
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
 <div style="display:flex;align-items:center;gap:14px">${hat}<h2 style="font-size:46px;font-weight:700">Who is here?</h2></div>
-<div style="display:flex;flex-direction:column;gap:16px;align-items:center">${[FAMILY, FRIENDS.concat(['friend'])].map((row) => `<div style="display:flex;gap:16px">${row.map((k) => k === 'friend' ? friendCard() : card('guest', k, `width:190px;height:190px;border-radius:32px;background:${CREAM};color:${NAVY};font-size:32px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`, face(k, 110) + NAMES[k]).replace('class="card"', 'class="card glow"')).join('')}</div>`).join('')}</div></div>`;
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center">${[FAMILY, FRIENDS.concat(['friend'])].map((row) => `<div style="display:flex;gap:16px">${row.map((k) => k === 'friend' ? friendCard() : (() => { const c = card('guest', k, `width:190px;height:190px;border-radius:32px;background:${CREAM};color:${NAVY};font-size:32px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px`, face(k, 110) + '<span style="max-width:172px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + NAMES[k] + '</span>').replace('class="card"', 'class="card glow"'); return CLASSMATES[k] ? `<div style="position:relative">${c}${pen(k, 'Change how ' + NAMES[k] + ' looks')}</div>` : c; })()).join('')}</div>`).join('')}</div></div>`;
   }
   const title = S.checkedIn ? `${NAMES[S.guest]} · Room ${S.room}` : `${NAMES[S.guest]} is here!`;
   const fin = S.ordered || S.reqDone > 0;
@@ -543,17 +600,21 @@ const A = {
   mute: () => { S.muted = !S.muted; lsSet(S.muted); render(); if (!S.muted) snd('pop'); },
   guest: (k) => { snd('bell'); clearTimeout(timers.req); set({ guest: k, stars: 1, view: 'home', nights: 1, reqDone: 0, reqWait: false, req: WANTS_REQ[k] ? { type: 'nights', n: 1 + Math.floor(Math.random() * 3) } : null, reqLeft: WANTS_REQ[k] ? 2 : 0, note: `Ding! ${NAMES[k]} is here.` }); },
   home: () => { snd('nav'); resetAll(); set({ note: 'Fresh start! Who is here?' }); },
-  fnew: () => { snd('nav'); set({ view: 'make', fd: { name: '', gender: null }, note: 'Pick Boy or Girl, then spell the name.' }); },
-  fedit: () => { snd('nav'); set({ view: 'make', fd: { ...S.friend }, note: 'Change the name or boy or girl.' }); },
+  fnew: () => { snd('nav'); set({ view: 'make', fd: loadDraft() || { name: '', tab: 'look', ...DEF_LOOK }, note: 'Make your friend look the way you like!' }); },
+  fedit: (who) => { snd('nav'); if (CLASSMATES[who]) return set({ rc: false, view: 'make', fd: { ...CLASSMATES[who], ...(LOOKS[who] || {}), name: NAMES[who], who, tab: 'look', fresh: true }, note: 'Change the look or the name.' }); set({ view: 'make', fd: { ...looks(S.friend), name: S.friend.name, tab: 'look', fresh: true }, note: 'Change the look or the name.' }); },
+  freset: () => { const w = S.fd.who; if (!CLASSMATES[w]) return; if (!S.rc) { snd('pop'); clearTimeout(timers.rc); timers.rc = setTimeout(() => { S.rc = false; render(); }, 3000); return set({ rc: true }); } clearTimeout(timers.rc); S.rc = false; delete LOOKS[w]; NAMES[w] = DEFNAMES[w]; saveLooks(); snd('undo'); set({ view: 'home', note: NAMES[w] + ' is back to normal!' }); },
   fcancel: () => { snd('nav'); set({ view: 'home', note: 'Who is here?' }); },
-  fgender: (g) => { snd('pop'); set({ fd: { ...S.fd, gender: g } }); },
-  fkey: (c) => { if (S.fd.name.length >= 10) return oops('That is a long name!'); const n = S.fd.name; snd('key', 1 + n.length); S.fd = { ...S.fd, name: n ? n + c.toLowerCase() : c }; render(); },
-  fdel: () => { if (!S.fd.name) return oops('Nothing to erase.'); snd('undo'); S.fd = { ...S.fd, name: S.fd.name.slice(0, -1) }; render(); },
+  ftab: (t) => { snd('nav'); set({ fd: { ...S.fd, tab: t }, note: t === 'look' ? 'Make your friend look the way you like!' : 'Tap letters, or just save!' }); },
+  fskin: (i) => { snd('pop'); set({ fd: { ...S.fd, skin: +i } }); saveDraft(); },
+  fhair: (i) => { snd('pop'); set({ fd: { ...S.fd, hair: +i } }); saveDraft(); },
+  fstyle: (i) => { snd('pop'); set({ fd: { ...S.fd, style: STYLES[+i] } }); saveDraft(); },
+  fextra: (i) => { snd('pop'); set({ fd: { ...S.fd, extra: EXTRAS[+i] } }); saveDraft(); },
+  fkey: (c) => { if (S.fd.fresh) S.fd = { ...S.fd, name: '', fresh: false }; if (S.fd.name.length >= 10) return oops('That is a long name!'); const n = S.fd.name; if (c === ' ' && (!n || n.endsWith(' '))) return oops('Pick a letter first.'); snd('key', 1 + n.length); S.fd = { ...S.fd, name: !n || n.endsWith(' ') ? n + c : n + c.toLowerCase() }; saveDraft(); render(); },
+  fdel: () => { if (!S.fd.name) return oops('Nothing to erase.'); snd('undo'); S.fd = { ...S.fd, name: S.fd.name.slice(0, -1), fresh: false }; saveDraft(); render(); },
   fsave: () => {
-    if (!S.fd.gender) return oops('Boy or girl? Tap one.');
-    if (!S.fd.name) return oops('Spell a name first.');
-    const f = { name: S.fd.name, gender: S.fd.gender }; saveFriend(f); NAMES.friend = f.name;
-    snd('checkin'); set({ friend: f, view: 'home', note: `Say hi to ${f.name}!` });
+    if (CLASSMATES[S.fd.who]) { const w = S.fd.who, L = looks(S.fd); const nm = cleanName(S.fd.name, DEFNAMES[w]), D = CLASSMATES[w]; if (nm === DEFNAMES[w] && L.skin === D.skin && L.hair === D.hair && L.style === D.style && L.extra === D.extra) delete LOOKS[w]; else LOOKS[w] = { skin: L.skin, hair: L.hair, style: L.style, extra: L.extra, name: nm }; NAMES[w] = nm; saveLooks(); snd('checkin'); return set({ view: 'home', note: 'Looking good, ' + nm + '!' + (storeOk ? '' : NOSAVE) }); }
+    const L = looks(S.fd), f = { name: S.fd.name || 'Star', skin: L.skin, hair: L.hair, style: L.style, extra: L.extra }; clearDraft(); saveFriend(f); NAMES.friend = f.name;
+    snd('checkin'); set({ friend: f, view: 'home', note: `Say hi to ${f.name}!` + (storeOk ? '' : NOSAVE) });
   },
   view: (v) => {
     snd('nav'); stopCall();

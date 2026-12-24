@@ -39,3 +39,18 @@ Every button lifts, presses down and makes a sound. The speaker button turns sou
 
 - **6th friend:** tap the green plus on "Who is here?" to pick Boy or Girl and spell a name. Saved on the tablet. Pencil badge edits it.
 - **Home button = reset:** the house button clears the guest, bill, rooms and requests for a fresh start (the new friend and sound setting stay).
+
+## v8
+
+- **Character design:** the green plus now opens a Look tab (skin color, hair color, hair style, extra: none/glasses/bow/crown) with a big live preview, then a Name tab. Saved on the tablet; the pencil badge edits both. Friends saved before v8 keep their boy/girl look.
+- Review fixes: selected choice turns yellow with a check, row icons, outlined hair, white eyes and lenses for dark skin tones, Save works with no name (the friend is called Star), unfinished designs are kept as a draft, and a red dot marks the Name tab until a name is typed. The name and look are stored on this iPad only; nothing is sent anywhere.
+- **Edit the bottom row:** Alexandra and Natasha now have a pencil badge too. It opens Look and Name tabs and the new look and name show everywhere they appear. Saved on the iPad. Daddy, Mommy and Ollie keep their fixed art.
+- **Ponytail:** Natasha now has a ponytail, and ponytail is a fifth hair style for everyone. Alexandra and Natasha each have an Original button on their edit screen that restores the first look and name.
+- **Round 2 polish:** Original needs a second tap ("Sure?") so a stray tap cannot wipe a design; the keyboard has a space bar and the delete key sits inside it, so the name field is wider; the first letter typed replaces the old name; names are limited to letters and spaces (10 max); the Name-tab dot shows only for a new friend; glasses and crown redrawn; saving an unchanged classmate keeps the original art.
+
+## Notes for grown-ups
+
+- Looks, names and the new friend are saved in the browser on this iPad only. Nothing is sent anywhere.
+- Open the app from the **Home Screen icon** and make changes there. The Home Screen app and the Safari tab keep separate saved data. Safari can clear saved data for a site that has not been opened for about a week, and clearing website data erases custom looks and names.
+- In Private Browsing (or if storage is blocked) changes cannot be saved; the app shows a note saying so.
+- Names accept the letters A to Z and spaces only (up to 10).
